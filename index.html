@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2F4B3F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="续声纪">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>续声纪 Play On · 乐器交接平台</title>
 <style>
 :root{
@@ -338,6 +344,11 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
 }
 .site-footer .brand-icon{width:28px;height:28px;display:block;margin-bottom:8px}
 .site-footer .brand-mark{font-size:18px;display:block;margin-bottom:6px}
+.site-footer .install-entry{border:1px solid var(--line);background:var(--paper-2);color:var(--green);font-family:inherit;font-size:12px;padding:6px 14px;border-radius:999px;cursor:pointer;margin-top:10px}
+.site-footer .install-entry:hover{background:var(--paper-3)}
+.install-steps{margin:0;padding-left:20px;font-size:14px;line-height:2;color:var(--ink)}
+.install-steps b{color:var(--green);font-weight:600}
+.install-note{font-size:12px;color:var(--ink-soft);margin-top:16px;line-height:1.9}
 
 /* Toast */
 .toast{
@@ -552,8 +563,28 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
   <img class="brand-icon" src="assets/logo-mark.svg" alt="" width="28" height="28">
   <span class="brand-mark">续声纪 Play On</span>
   认真做音乐的人之间，把琴递下去。<br>
-  静态原型 · 数据仅保存在本机浏览器 · 无标价、无交易、无排行榜
+  数据仅保存在本机浏览器 · 可离线打开 · 无标价、无交易、无排行榜<br>
+  <button class="install-entry" id="install-entry" type="button">装到手机主屏幕</button>
 </footer>
+
+<!-- 安装到主屏幕引导 -->
+<div class="modal-mask" id="install-mask" role="dialog" aria-modal="true" aria-labelledby="install-title">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">像 App 一样打开</div>
+        <h2 class="serif" id="install-title">装到主屏幕</h2>
+      </div>
+      <button class="modal-close" id="install-close" type="button" aria-label="关闭">×</button>
+    </div>
+    <ol class="install-steps" id="install-steps"></ol>
+    <div class="install-note">装好后从主屏幕图标打开会全屏显示、可离线使用；交接记录仍只保存在你的设备上，换设备或清理浏览器数据不会自动同步。</div>
+    <div class="modal-actions">
+      <button class="btn" id="install-native" type="button" hidden>安装</button>
+      <button class="btn btn-ghost" id="install-ok" type="button">知道了</button>
+    </div>
+  </div>
+</div>
 
 <!-- 申请弹窗 -->
 <div class="modal-mask" id="apply-mask" role="dialog" aria-modal="true" aria-labelledby="apply-title">
@@ -1235,6 +1266,56 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
 
   syncFilterOptions();
   render();
+})();
+</script>
+
+<script>
+(function(){
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var deferred = null;
+  var mask = document.getElementById('install-mask');
+  var steps = document.getElementById('install-steps');
+  var nativeBtn = document.getElementById('install-native');
+
+  function openInstall(){
+    if(isIOS){
+      steps.innerHTML =
+        '<li>在 <b>Safari</b> 中打开本页面（其他浏览器也可，最终都在 Safari 内核中运行）</li>' +
+        '<li>点 <b>分享</b> 按钮（底部中或右上角）</li>' +
+        '<li>向下滑，选 <b>添加到主屏幕</b></li>' +
+        '<li>点右上角 <b>添加</b>，回到主屏幕打开「续声纪」</li>';
+      nativeBtn.hidden = true;
+    } else {
+      steps.innerHTML =
+        '<li>点浏览器菜单（⋮ 或 ⋯）</li>' +
+        '<li>选择 <b>安装应用</b> 或 <b>添加到主屏幕</b></li>' +
+        '<li>确认后即可从桌面或主屏幕独立打开</li>';
+      nativeBtn.hidden = !deferred;
+    }
+    mask.classList.add('open');
+  }
+  function closeInstall(){ mask.classList.remove('open'); }
+
+  document.getElementById('install-entry').addEventListener('click', openInstall);
+  document.getElementById('install-close').addEventListener('click', closeInstall);
+  document.getElementById('install-ok').addEventListener('click', closeInstall);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeInstall(); });
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+  });
+  nativeBtn.addEventListener('click', function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; closeInstall(); });
+  });
+
+  if('serviceWorker' in navigator &&
+     (location.protocol === 'https:' || location.hostname === 'localhost')){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  }
 })();
 </script>
 </body>

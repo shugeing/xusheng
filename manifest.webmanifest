@@ -1,0 +1,16 @@
+{
+  "name": "续声纪 Play On · 乐器交接平台",
+  "short_name": "续声纪",
+  "description": "认真做音乐的人之间，把手里的乐器交下去。平台只做清洁、换弦、调音，不标价、不交易、不排行。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F2E9",
+  "theme_color": "#2F4B3F",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
