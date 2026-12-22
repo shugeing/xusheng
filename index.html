@@ -46,7 +46,8 @@ a{color:inherit;text-decoration:none}
   max-width:1120px;margin:0 auto;padding:14px 28px;
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
 }
-.brand{display:flex;align-items:baseline;gap:10px;border:0;background:none;padding:0}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0}
+.brand-icon{width:34px;height:34px;flex:none}
 .brand-mark{font-family:var(--serif);font-size:25px;letter-spacing:.18em;color:var(--green)}
 .brand-sub{font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
 .nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -335,6 +336,7 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
   border-top:1px solid var(--line);padding:32px 28px 40px;
   text-align:center;font-size:12px;color:var(--ink-soft);line-height:2;
 }
+.site-footer .brand-icon{width:28px;height:28px;display:block;margin-bottom:8px}
 .site-footer .brand-mark{font-size:18px;display:block;margin-bottom:6px}
 
 /* Toast */
@@ -378,6 +380,7 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
 <header class="site-header">
   <div class="header-inner">
     <button class="brand" data-nav="home" aria-label="回到首页">
+      <img class="brand-icon" src="assets/logo-mark.svg" alt="" width="34" height="34">
       <span class="brand-mark">续声纪</span>
       <span class="brand-sub">Play On · 乐器交接平台</span>
     </button>
@@ -546,6 +549,7 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
 </main>
 
 <footer class="site-footer">
+  <img class="brand-icon" src="assets/logo-mark.svg" alt="" width="28" height="28">
   <span class="brand-mark">续声纪 Play On</span>
   认真做音乐的人之间，把琴递下去。<br>
   静态原型 · 数据仅保存在本机浏览器 · 无标价、无交易、无排行榜
