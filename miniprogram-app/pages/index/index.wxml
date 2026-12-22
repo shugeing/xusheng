@@ -1,0 +1,33 @@
+<view class="page-wrap">
+  <view class="eyebrow">为认真做音乐的人</view>
+  <view class="h1 serif"><view>手里的琴，</view><view>交给<text class="accent">热爱音乐的人</text>继续走。</view></view>
+  <view class="lead muted">认真做音乐的人把不再使用的乐器交出来。平台做力所能及的清洁、换弦与调音，再把它交给正在认真做音乐的人。不标价，不交易，不排名——只是同行之间的传承。</view>
+
+  <view class="row actions">
+    <button class="btn" bindtap="goList">看看可以接手的乐器</button>
+    <button class="btn btn-ghost" bindtap="goPublish">我有一件想交出</button>
+  </view>
+
+  <view class="stats">
+    <view class="stat"><view class="stat-num serif">{{stats.hand}}</view><view class="stat-label">已交接乐器</view></view>
+    <view class="stat"><view class="stat-num serif">{{stats.owners}}</view><view class="stat-label">放手的人</view></view>
+    <view class="stat"><view class="stat-num serif">{{stats.photos}}</view><view class="stat-label">回传照片</view></view>
+  </view>
+
+  <view class="section-title">
+    <view class="h2 serif">不是施舍，是续声</view>
+    <view class="quote serif">「它跟你继续走吧。」</view>
+    <view class="muted para">这里不是单向给予，而是同行之间的传承。放手的人只是走到了下一段路；接手的人，接过的是一件被认真使用过、也认真修整过的乐器。</view>
+    <view class="muted para">放手的人保留最终选择权：读一读「为什么想要它」和「自己在做什么音乐」，再决定把它交给谁。</view>
+  </view>
+
+  <view class="note">
+    <view><text class="strong">当前维修能力 · 阶段一</text></view>
+    <view>一张桌子，自己动手。只接收基础状态尚可的乐器，对外只承诺清洁、换弦、调音；修不了就如实说明，不假装能用。</view>
+  </view>
+
+  <view class="note identity-note">
+    <view><text class="strong">当前称呼：{{nick}}</text>　在「我的交接」里可以修改。</view>
+    <view>原型阶段数据仅保存在本机，不接后端、不接登录、不接支付；小程序已静默获取登录凭证，接入后端后用来识别是否同一人。</view>
+  </view>
+</view>

@@ -1,0 +1,49 @@
+<view class="page-wrap">
+  <view class="eyebrow">交接记录</view>
+  <view class="h2 serif">我的交接</view>
+  <view class="muted desc">快递单号是交接凭证。回传一张使用照片完全自愿。</view>
+
+  <view class="identity card">
+    <text class="muted">当前称呼</text>
+    <input class="nick-input" value="{{nick}}" placeholder="填个昵称" maxlength="16" bindinput="onNickInput"></input>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{tab === 'given' ? 'active' : ''}}" data-tab="given" bindtap="switchTab">我放手的</view>
+    <view class="tab {{tab === 'taken' ? 'active' : ''}}" data-tab="taken" bindtap="switchTab">我接手的</view>
+  </view>
+
+  <block wx:if="{{items.length > 0}}">
+    <view class="card handoff" wx:for="{{items}}" wx:key="id">
+      <view class="art" style="{{item.artStyle}}">
+        <image wx:if="{{item.image}}" class="art-img" src="{{item.image}}" mode="aspectFill"></image>
+        <text wx:else class="art-glyph serif">{{item.glyph}}</text>
+      </view>
+      <view class="body">
+        <view class="row head">
+          <text class="serif name">{{item.name}}</text>
+          <text class="pill {{item.status}}">{{item.statusText}}</text>
+        </view>
+        <view class="muted stage">{{item.stageText}}</view>
+        <view class="hairline"></view>
+        <view class="meta">放手的人：<text class="strong">{{item.owner}}</text></view>
+        <view class="meta" wx:if="{{tab === 'given'}}">接手的人：<text class="strong">{{item.applicant || '待选择'}}</text></view>
+        <view class="meta">{{item.trackingLabel}}：<text class="strong">{{item.trackingNo}}</text></view>
+        <view class="muted apply" wx:if="{{tab === 'taken' && item.applyWhy}}">我写的申请：{{item.applyWhy}}</view>
+        <view class="row btns">
+          <button wx:if="{{item.action}}" class="btn btn-ghost btn-sm" data-act="{{item.action}}" data-id="{{item.id}}" bindtap="simulate">{{item.actionLabel}}</button>
+          <button wx:if="{{item.status !== 'handed'}}" class="btn-text" data-id="{{item.id}}" bindtap="openDetail">查看乐器详情</button>
+        </view>
+        <view class="photo-box" wx:if="{{tab === 'taken' && item.status === 'handed'}}">
+          <image wx:if="{{item.feedbackPhoto}}" class="photo-img" src="{{item.feedbackPhoto}}" mode="aspectFill"></image>
+          <text class="muted">{{item.feedbackPhoto ? '已回传使用照片 · 闭环完成，谢谢。' : '已签收。愿意的话，发一张它使用中的照片吧（完全自愿）。'}}</text>
+          <button class="btn btn-sm" data-id="{{item.id}}" bindtap="uploadPhoto">{{item.feedbackPhoto ? '换一张' : '上传使用照片'}}</button>
+        </view>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty">
+    <view>{{tab === 'given' ? '还没有交出的乐器' : '还没有申请中的乐器'}}</view>
+    <view class="muted">{{tab === 'given' ? '填好一件乐器的故事，就可以把它交给下一个人。' : '去乐器列表里看看，哪一件的故事打动了你。'}}</view>
+  </view>
+</view>

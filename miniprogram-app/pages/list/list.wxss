@@ -1,0 +1,15 @@
+.list-desc { margin-top: 12rpx; }
+.filters { padding: 24rpx; margin: 28rpx 0 30rpx; }
+.filters picker { margin-bottom: 16rpx; }
+.picker-val { color: #2F4B3F; }
+.reset { margin-top: 4rpx; }
+.art { height: 320rpx; }
+.art-img { width: 100%; height: 100%; }
+.art-tag { position: absolute; left: 24rpx; top: 24rpx; }
+.art-status { position: absolute; right: 24rpx; top: 24rpx; }
+.card-body { padding: 26rpx 28rpx 24rpx; }
+.card-title { font-size: 34rpx; font-weight: 600; margin-bottom: 8rpx; }
+.card-story { font-size: 26rpx; }
+.hairline { margin: 18rpx 0; }
+.meta { font-size: 23rpx; color: #7C7062; }
+.ship { text-align: right; }

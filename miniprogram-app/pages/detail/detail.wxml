@@ -1,0 +1,39 @@
+<view class="page-wrap" wx:if="{{item}}">
+  <view class="card detail-card">
+    <view class="art" style="{{item.artStyle}}">
+      <image wx:if="{{item.image}}" class="art-img" src="{{item.image}}" mode="aspectFill"></image>
+      <text wx:else class="art-glyph serif">{{item.glyph}}</text>
+    </view>
+    <view class="body">
+      <view class="row tags">
+        <text class="tag">{{item.type}}</text>
+        <text class="pill">{{item.city}}</text>
+        <text class="pill {{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="h1 serif title">{{item.name}}</view>
+      <view class="muted owner">由放手的人 · {{item.owner}} 交出</view>
+
+      <view class="block">
+        <view class="block-label">它陪我做过什么</view>
+        <view class="story serif">{{item.fullStory}}</view>
+      </view>
+      <view class="block">
+        <view class="block-label">检验结论</view>
+        <view class="inspection">{{item.inspection}}</view>
+      </view>
+      <view class="block">
+        <view class="block-label">瑕疵说明</view>
+        <view class="muted">{{item.flaws}}</view>
+      </view>
+      <view class="block">
+        <view class="block-label">运费方式</view>
+        <view class="muted">{{item.shippingDesc}}</view>
+      </view>
+
+      <button class="btn apply-btn" wx:if="{{item.status === 'available'}}" bindtap="goApply">我想接手它</button>
+      <button class="btn btn-ghost apply-btn" wx:else disabled>{{item.status === 'pending' ? '已有申请，正在交接中' : '已完成交接'}}</button>
+      <view class="muted footnote" wx:if="{{item.status === 'available'}}">放手的人保留最终选择权</view>
+    </view>
+  </view>
+</view>
+<view wx:else class="empty">这件乐器已不在列表中。</view>

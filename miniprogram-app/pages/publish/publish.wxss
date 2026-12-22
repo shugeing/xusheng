@@ -1,0 +1,32 @@
+.desc { margin: 12rpx 0 32rpx; }
+.picker-val { color: #2F4B3F; }
+.choices { display: flex; flex-direction: column; gap: 14rpx; }
+.choice {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 22rpx;
+  background: #F6F2E9;
+  border: 1rpx solid #E3DACB;
+  border-radius: 16rpx;
+  font-size: 27rpx;
+}
+.upload {
+  padding: 20rpx;
+  background: #F6F2E9;
+  border: 1rpx dashed #D9CDBA;
+  border-radius: 16rpx;
+}
+.upload-img, .upload-placeholder {
+  width: 140rpx;
+  height: 108rpx;
+  border-radius: 12rpx;
+  background: #E8E1D3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7C7062;
+  font-size: 44rpx;
+}
+.submit { width: 100%; margin-top: 8rpx; }
+.note { margin-top: 36rpx; }
+.strong { color: #4A382B; font-weight: 600; }

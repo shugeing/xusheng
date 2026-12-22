@@ -1,0 +1,54 @@
+<view class="page-wrap">
+  <view class="eyebrow">放手的人</view>
+  <view class="h2 serif">交出一件乐器</view>
+  <view class="muted desc">写清楚它现在的状态，也写一段它陪你做过什么。如实描述，比把它说得完美更重要。</view>
+
+  <view class="field">
+    <text class="field-label">乐器名称</text>
+    <input class="input" placeholder="如：雅马哈 F310 民谣吉他" value="{{name}}" data-field="name" bindinput="onInput"></input>
+  </view>
+  <view class="field">
+    <text class="field-label">乐器类型</text>
+    <picker mode="selector" range="{{types}}" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="picker-box between"><text>{{types[typeIndex]}}</text><text class="muted">▾</text></view>
+    </picker>
+  </view>
+  <view class="field">
+    <text class="field-label">所在城市</text>
+    <input class="input" placeholder="如：杭州" value="{{city}}" data-field="city" bindinput="onInput"></input>
+  </view>
+  <view class="field">
+    <text class="field-label">它陪我做过什么<text class="field-hint">会原样展示给接手的人</text></text>
+    <textarea class="textarea" placeholder="一段真实的回忆、一次排练、一个夜晚……不必写得漂亮。" value="{{story}}" data-field="story" bindinput="onInput"></textarea>
+  </view>
+  <view class="field">
+    <text class="field-label">瑕疵说明<text class="field-hint">如实写，没有就写「无明显瑕疵」</text></text>
+    <textarea class="textarea" placeholder="如：琴颈有一处磕碰，不影响演奏；弦较旧，平台会更换。" value="{{flaws}}" data-field="flaws" bindinput="onInput"></textarea>
+  </view>
+  <view class="field">
+    <text class="field-label">寄往平台的方式</text>
+    <radio-group bindchange="onShippingChange" class="choices">
+      <label class="choice" wx:for="{{shippings}}" wx:key="*this">
+        <radio value="{{item}}" checked="{{item === shipping}}" color="#2F4B3F"></radio>
+        <text>{{item}}</text>
+      </label>
+    </radio-group>
+  </view>
+  <view class="field">
+    <text class="field-label">实拍图<text class="field-hint">可选，不上传则用占位插画</text></text>
+    <view class="upload row" bindtap="chooseImage">
+      <image wx:if="{{image}}" class="upload-img" src="{{image}}" mode="aspectFill"></image>
+      <view wx:else class="upload-placeholder">＋</view>
+      <text class="muted">{{image ? '点击重选图片' : '点击选择一张实拍图'}}</text>
+    </view>
+  </view>
+
+  <button class="btn submit" bindtap="submit">发布这件乐器</button>
+
+  <view class="note">
+    <view><text class="strong">发布之前</text></view>
+    <view>早期只接收可邮寄的小乐器：吉他、尤克里里、小提琴、长笛、口琴、键盘等。暂不接收钢琴、架子鼓等大件。</view>
+    <view>平台当前只承诺清洁、换弦、调音，并附上检验结论。</view>
+    <view>乐器不标价、不交易；寄给接手人的运费由平台承担。</view>
+  </view>
+</view>

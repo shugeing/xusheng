@@ -1,0 +1,25 @@
+.accent { color: #2F4B3F; }
+.lead { margin-top: 28rpx; font-size: 28rpx; line-height: 1.95; }
+.actions { margin-top: 36rpx; }
+.stats {
+  display: flex;
+  border-top: 1rpx solid #E3DACB;
+  border-bottom: 1rpx solid #E3DACB;
+  margin-top: 56rpx;
+}
+.stat { flex: 1; padding: 30rpx 0; }
+.stat + .stat { border-left: 1rpx solid #E3DACB; padding-left: 28rpx; }
+.stat-num { font-size: 58rpx; color: #2F4B3F; line-height: 1.1; }
+.stat-label { font-size: 23rpx; color: #7C7062; margin-top: 10rpx; }
+.section-title { margin-top: 60rpx; }
+.quote {
+  margin: 28rpx 0 24rpx;
+  padding-left: 22rpx;
+  border-left: 4rpx solid #2F4B3F;
+  font-size: 34rpx;
+  line-height: 1.8;
+}
+.para { margin-bottom: 16rpx; }
+.note { margin-top: 32rpx; }
+.identity-note { margin-top: 22rpx; }
+.strong { color: #4A382B; font-weight: 600; }

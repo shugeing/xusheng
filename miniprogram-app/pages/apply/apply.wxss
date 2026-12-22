@@ -1,0 +1,9 @@
+.target {
+  background: #EFE9DC;
+  border-radius: 16rpx;
+  padding: 18rpx 22rpx;
+  margin: 24rpx 0 32rpx;
+}
+.strong { color: #4A382B; font-weight: 600; }
+.submit { width: 100%; margin-top: 12rpx; }
+.footnote { text-align: center; margin-top: 20rpx; font-size: 23rpx; }

@@ -1,0 +1,21 @@
+<view class="page-wrap">
+  <view class="eyebrow">接手的人</view>
+  <view class="h2 serif">我想接手它</view>
+  <view class="muted target">你想接手：<text class="strong">{{item.name}}</text> · {{item.type}} · {{item.city}}</view>
+
+  <view class="field">
+    <text class="field-label">为什么想要它</text>
+    <textarea class="textarea" placeholder="它会用在哪里？对你意味着什么？" value="{{why}}" data-field="why" bindinput="onInput"></textarea>
+  </view>
+  <view class="field">
+    <text class="field-label">你在做什么音乐</text>
+    <textarea class="textarea" placeholder="在练什么、写什么、和谁一起玩？" value="{{music}}" data-field="music" bindinput="onInput"></textarea>
+  </view>
+  <view class="field">
+    <text class="field-label">联系方式<text class="field-hint">供放手的人与你直接沟通</text></text>
+    <input class="input" placeholder="邮箱、微信号或其他方便的方式" value="{{contact}}" data-field="contact" bindinput="onInput"></input>
+  </view>
+
+  <button class="btn submit" bindtap="submit">寄出申请</button>
+  <view class="muted footnote">以「{{nick}}」的身份寄出 · 放手的人保留最终选择权</view>
+</view>
