@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>续声 · 乐器交接平台</title>
+<style>
+:root{
+  --paper:#F6F2E9;
+  --paper-2:#FCF9F3;
+  --paper-3:#EFE9DC;
+  --ink:#4A382B;
+  --ink-soft:#7C7062;
+  --green:#2F4B3F;
+  --green-dark:#243A31;
+  --green-soft:#E8EFE9;
+  --line:#E3DACB;
+  --radius:16px;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:.03em;margin:0;color:var(--ink)}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1120px;margin:0 auto;padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:baseline;gap:10px;border:0;background:none;padding:0}
+.brand-mark{font-family:var(--serif);font-size:25px;letter-spacing:.18em;color:var(--green)}
+.brand-sub{font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav button{
+  border:0;background:none;padding:8px 14px;border-radius:999px;
+  font-size:14px;color:var(--ink-soft);transition:.18s;
+}
+.nav button:hover{color:var(--ink);background:var(--paper-3)}
+.nav button.active{color:var(--green);background:var(--green-soft);font-weight:600}
+.identity{
+  display:flex;align-items:center;gap:8px;
+  padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);
+  font-size:12px;color:var(--ink-soft);
+}
+.identity label{white-space:nowrap}
+.identity input{
+  width:88px;border:0;background:transparent;outline:none;
+  font-size:13px;color:var(--ink);text-align:center;
+  border-bottom:1px dashed var(--line);padding:1px 2px;
+}
+.identity input:focus{border-bottom-color:var(--green)}
+
+/* Layout */
+main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
+.view{display:none;animation:fade .25s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Shared */
+.eyebrow{
+  font-size:12px;letter-spacing:.22em;color:var(--green);
+  text-transform:uppercase;margin-bottom:14px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;padding:11px 24px;border:1px solid var(--green);
+  background:var(--green);color:#FBF9F3;font-size:14px;letter-spacing:.04em;
+  transition:.18s;
+}
+.btn:hover{background:var(--green-dark);border-color:var(--green-dark)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--green);border-color:var(--line)}
+.btn-ghost:hover{background:var(--green-soft);border-color:var(--green-soft)}
+.btn-sm{padding:7px 15px;font-size:12.5px}
+.btn-text{border:0;background:none;color:var(--green);padding:0;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.btn-text:hover{color:var(--green-dark)}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 11px;border-radius:999px;font-size:11.5px;letter-spacing:.04em;
+  background:var(--paper-3);color:var(--ink-soft);white-space:nowrap;
+}
+.pill.available{background:var(--green-soft);color:var(--green)}
+.pill.pending{background:#F3E9D8;color:#8A622F}
+.pill.handed{background:#E9E4DC;color:#6D6358}
+.tag{
+  display:inline-block;padding:3px 10px;border-radius:999px;
+  background:rgba(252,249,243,.88);color:var(--ink);
+  font-size:11.5px;letter-spacing:.04em;
+}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:64px 0 26px}
+.section-head h2{font-size:26px;line-height:1.35}
+.section-head p{margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)}
+.hairline{height:1px;background:var(--line);border:0;margin:0}
+
+/* Hero */
+.hero{padding:76px 0 56px;max-width:820px}
+.hero h1{
+  font-size:clamp(34px,5vw,54px);line-height:1.34;letter-spacing:.04em;
+  margin-bottom:22px;
+}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero-lead{
+  font-size:17px;line-height:2;color:var(--ink-soft);max-width:640px;margin:0 0 32px;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin:56px 0 0;
+}
+.stat{padding:28px 24px 28px 0;position:relative}
+.stat + .stat{padding-left:32px;border-left:1px solid var(--line)}
+.stat-num{font-family:var(--serif);font-size:40px;line-height:1.1;color:var(--green)}
+.stat-label{font-size:13px;color:var(--ink-soft);margin-top:8px;letter-spacing:.06em}
+.philosophy{
+  display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:start;
+  padding:56px 0 0;
+}
+.philosophy h2{font-size:24px;margin-bottom:16px}
+.philosophy p{color:var(--ink-soft);margin:0 0 14px}
+.philosophy .quote{
+  border-left:2px solid var(--green);padding:6px 0 6px 22px;
+  font-family:var(--serif);font-size:19px;line-height:1.9;color:var(--ink);
+}
+.stage-note{
+  margin-top:40px;padding:22px 26px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--paper-2);
+  font-size:13px;color:var(--ink-soft);line-height:1.9;
+}
+.stage-note strong{color:var(--ink);font-weight:600}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(74,56,43,.08)}
+.card-art{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--paper-3)}
+.card-art img,.card-art svg{width:100%;height:100%;display:block;object-fit:cover}
+.card-art .tag{position:absolute;left:14px;top:14px}
+.card-art .pill{position:absolute;right:14px;top:14px}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:19px;margin-bottom:7px}
+.card-line{
+  color:var(--ink-soft);font-size:13.5px;margin:0 0 16px;flex:1;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:12px;
+  font-size:12px;color:var(--ink-soft);
+}
+.ship-tag{display:inline-flex;align-items:center;gap:4px}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--line);display:inline-block}
+
+/* Filters */
+.filter-bar{
+  display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;
+  padding:22px 24px;margin:36px 0 30px;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+}
+.field{display:flex;flex-direction:column;gap:6px;min-width:150px;flex:1}
+.field label{font-size:12px;color:var(--ink-soft);letter-spacing:.06em}
+.field select,.field input[type=text],.field textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper);outline:none;transition:.16s;
+}
+.field select:focus,.field input[type=text]:focus,.field textarea:focus{
+  border-color:var(--green);background:var(--paper-2);
+}
+.field textarea{resize:vertical;min-height:104px;line-height:1.8}
+.filter-bar .btn-ghost{height:42px}
+.empty{
+  text-align:center;padding:70px 20px;color:var(--ink-soft);
+  border:1px dashed var(--line);border-radius:var(--radius);background:var(--paper-2);
+}
+.empty p{margin:8px 0 0;font-size:14px}
+
+/* Detail */
+.back-link{display:inline-flex;align-items:center;gap:8px;margin:36px 0 26px;font-size:13px;color:var(--ink-soft)}
+.back-link:hover{color:var(--green)}
+.detail{
+  display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;
+  background:var(--paper-2);border:1px solid var(--line);
+  border-radius:22px;padding:32px;
+}
+.detail-art{aspect-ratio:4/3.4;border-radius:14px;overflow:hidden;background:var(--paper-3)}
+.detail-art img,.detail-art svg{width:100%;height:100%;display:block;object-fit:cover}
+.detail-info .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.detail-info h1{font-size:31px;line-height:1.35;margin-bottom:8px}
+.detail-owner{font-size:13px;color:var(--ink-soft);margin:0 0 26px}
+.detail-block{margin-bottom:22px}
+.detail-block h4{
+  font-family:var(--sans);font-size:12px;font-weight:600;
+  letter-spacing:.14em;color:var(--green);margin-bottom:8px;
+}
+.detail-block p{margin:0;color:var(--ink-soft);font-size:14px;line-height:1.9;white-space:pre-wrap}
+.detail-block.story p{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:2}
+.inspection{
+  background:var(--green-soft);border-radius:12px;padding:14px 18px;
+  font-size:13.5px;color:var(--green-dark);
+}
+.detail-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.detail-footnote{font-size:12px;color:var(--ink-soft);margin:12px 0 0}
+
+/* Forms */
+.form-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:start;padding-top:52px}
+.form-card{
+  background:var(--paper-2);border:1px solid var(--line);
+  border-radius:20px;padding:32px;
+}
+.form-card h2{font-size:26px;margin-bottom:8px}
+.form-desc{font-size:13.5px;color:var(--ink-soft);margin:0 0 28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:20px}
+.form-group > label{
+  display:block;font-size:12.5px;color:var(--ink);
+  letter-spacing:.05em;margin-bottom:8px;font-weight:600;
+}
+.form-group .hint{font-size:11.5px;color:var(--ink-soft);font-weight:400;margin-left:6px}
+.form-group input[type=text],.form-group textarea{
+  width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper);outline:none;transition:.16s;
+}
+.form-group input[type=text]:focus,.form-group textarea:focus{border-color:var(--green);background:var(--paper-2)}
+.form-group textarea{min-height:112px;resize:vertical;line-height:1.85}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choice{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:12px 8px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper);font-size:13px;cursor:pointer;transition:.16s;text-align:center;
+}
+.choice input{accent-color:var(--green)}
+.choice:has(input:checked){background:var(--green-soft);border-color:var(--green);color:var(--green-dark);font-weight:600}
+.upload{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:14px;border:1px dashed var(--line);border-radius:12px;background:var(--paper);
+}
+.upload-preview{width:96px;height:72px;border-radius:8px;overflow:hidden;background:var(--paper-3);flex-shrink:0}
+.upload-preview img{width:100%;height:100%;object-fit:cover}
+.upload-note{font-size:12px;color:var(--ink-soft);line-height:1.7;flex:1;min-width:160px}
+.upload-note input[type=file]{display:block;margin-top:6px;font-size:12px;max-width:100%}
+.aside-note{
+  padding:26px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--paper-2);font-size:13px;color:var(--ink-soft);line-height:1.95;
+}
+.aside-note h3{font-size:18px;margin-bottom:12px}
+.aside-note ul{margin:10px 0 0;padding-left:18px}
+.aside-note li{margin-bottom:8px}
+
+/* My handoffs */
+.tabs{display:flex;gap:8px;margin:42px 0 26px;border-bottom:1px solid var(--line)}
+.tabs button{
+  border:0;background:none;padding:12px 22px;font-size:15px;color:var(--ink-soft);
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.tabs button.active{color:var(--green);border-bottom-color:var(--green);font-weight:600}
+.handoff-list{display:grid;gap:18px}
+.handoff{
+  display:grid;grid-template-columns:132px 1fr;gap:22px;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;align-items:start;
+}
+.handoff-art{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--paper-3)}
+.handoff-art img,.handoff-art svg{width:100%;height:100%;display:block;object-fit:cover}
+.handoff-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.handoff-head h3{font-size:19px}
+.handoff-story{font-size:13px;color:var(--ink-soft);margin:0 0 14px}
+.handoff-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 20px;
+  font-size:12.5px;color:var(--ink-soft);padding:12px 0;border-top:1px solid var(--line);
+}
+.handoff-meta strong{color:var(--ink);font-weight:600}
+.handoff-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tracking{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+  background:var(--paper-3);padding:2px 7px;border-radius:5px;color:var(--ink);
+}
+.photo-feedback{
+  display:flex;align-items:center;gap:14px;margin-top:14px;
+  padding:12px;background:var(--green-soft);border-radius:10px;flex-wrap:wrap;
+}
+.photo-feedback img{width:92px;height:68px;object-fit:cover;border-radius:8px;background:var(--paper-2)}
+.photo-feedback span{font-size:12.5px;color:var(--green-dark)}
+
+/* Modal */
+.modal-mask{
+  position:fixed;inset:0;z-index:60;background:rgba(40,32,25,.42);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-mask.open{display:flex}
+.modal{
+  width:100%;max-width:520px;max-height:90vh;overflow:auto;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:20px;
+  padding:30px 32px;box-shadow:0 24px 60px rgba(40,32,25,.18);
+  animation:fade .2s ease;
+}
+.modal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.modal-top h2{font-size:23px}
+.modal-close{border:0;background:none;font-size:22px;line-height:1;color:var(--ink-soft);padding:2px 6px}
+.modal-instrument{
+  font-size:13px;color:var(--ink-soft);background:var(--paper-3);
+  padding:10px 14px;border-radius:10px;margin-bottom:22px;
+}
+.modal-instrument strong{color:var(--ink);font-weight:600}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+
+/* Footer */
+.site-footer{
+  border-top:1px solid var(--line);padding:32px 28px 40px;
+  text-align:center;font-size:12px;color:var(--ink-soft);line-height:2;
+}
+.site-footer .brand-mark{font-size:18px;display:block;margin-bottom:6px}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--green-dark);color:#FBF9F3;padding:12px 22px;border-radius:999px;
+  font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:80;
+  box-shadow:0 10px 30px rgba(0,0,0,.14);max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .detail,.form-layout,.philosophy{grid-template-columns:1fr;gap:28px}
+  .detail{padding:22px}
+}
+@media(max-width:620px){
+  .header-inner{padding:12px 18px;gap:10px}
+  .brand-sub{display:none}
+  .nav{order:3;width:100%;justify-content:space-between;gap:2px}
+  .nav button{padding:7px 10px;font-size:13px}
+  main{padding:0 18px 72px}
+  .hero{padding:48px 0 36px}
+  .stats{grid-template-columns:1fr;margin-top:40px}
+  .stat,.stat + .stat{padding:18px 0;border-left:0}
+  .stat + .stat{border-top:1px solid var(--line)}
+  .stat-num{font-size:32px}
+  .grid{grid-template-columns:1fr;gap:18px}
+  .section-head{margin:46px 0 20px;flex-direction:column;align-items:flex-start}
+  .form-card{padding:22px}
+  .form-row,.choices{grid-template-columns:1fr}
+  .handoff{grid-template-columns:1fr}
+  .handoff-art{max-width:180px}
+  .filter-bar{padding:16px;margin:24px 0 20px}
+  .modal{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="brand" data-nav="home" aria-label="回到首页">
+      <span class="brand-mark">续声</span>
+      <span class="brand-sub">乐器交接平台</span>
+    </button>
+    <nav class="nav" aria-label="主导航">
+      <button data-nav="home" class="active">首页</button>
+      <button data-nav="list">乐器</button>
+      <button data-nav="publish">交出乐器</button>
+      <button data-nav="mine">我的交接</button>
+    </nav>
+    <div class="identity" title="原型阶段用昵称代替身份，无需登录">
+      <label for="nickname">我是</label>
+      <input id="nickname" type="text" maxlength="16" placeholder="填个昵称" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 首页 -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="eyebrow">为认真做音乐的人</div>
+      <h1>手里的琴，<br>交给<em>热爱音乐的人</em>继续走。</h1>
+      <p class="hero-lead">
+        认真做音乐的人把不再使用的乐器交出来。平台做力所能及的清洁、换弦与调音，
+        再把它交给正在认真做音乐的人。不标价，不交易，不排名——只是同行之间的传承。
+      </p>
+      <div class="hero-actions">
+        <button class="btn" data-nav="list">看看可以接手的乐器</button>
+        <button class="btn btn-ghost" data-nav="publish">我有一件想交出</button>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="平台数据">
+      <div class="stat"><div class="stat-num" id="stat-handed">0</div><div class="stat-label">已交接乐器</div></div>
+      <div class="stat"><div class="stat-num" id="stat-owners">0</div><div class="stat-label">放手的人</div></div>
+      <div class="stat"><div class="stat-num" id="stat-photos">0</div><div class="stat-label">回传照片</div></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>它还在等下一个人</h2>
+        <p>每一件都附原主人的故事与当前检验结论。</p>
+      </div>
+      <button class="btn-text" data-nav="list">查看全部 →</button>
+    </div>
+    <div class="grid" id="home-preview"></div>
+
+    <div class="philosophy">
+      <div>
+        <div class="eyebrow">平台理念</div>
+        <h2>不是施舍，是续声</h2>
+        <p>这里不是单向给予，而是同行之间的传承。放手的人只是走到了下一段路；接手的人，接过的是一件被认真使用过、也认真修整过的乐器。</p>
+        <p>放手的人保留最终选择权：读一读「为什么想要它」和「自己在做什么音乐」，再决定把它交给谁。</p>
+      </div>
+      <div>
+        <div class="quote">「它跟你继续走吧。」</div>
+        <div class="stage-note">
+          <strong>当前维修能力 · 阶段一</strong><br>
+          一张桌子，自己动手。只接收基础状态尚可的乐器，对外只承诺<strong>清洁、换弦、调音</strong>；修不了就如实说明，不假装能用。零件更换、电路检修与技师协作，随能力再逐步加入。
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-note">
+      <strong>关于这份原型</strong>：所有操作都在本机浏览器里模拟，数据只存在 <code>localStorage</code>，不接后端、不接登录、不接支付。顶部填一个昵称即可代表你，用来体验「放手的人 / 接手的人」两侧的交接流程。快递单号为交接凭证，回传照片完全自愿。
+    </div>
+  </section>
+
+  <!-- 乐器列表 -->
+  <section id="view-list" class="view">
+    <div class="section-head" style="margin-top:48px">
+      <div>
+        <div class="eyebrow">正在续声</div>
+        <h2>乐器列表</h2>
+        <p>平台承担寄给接手人的运费；寄往平台的方式由放手的人选择。</p>
+      </div>
+      <button class="btn btn-sm" data-nav="publish">交出一件乐器</button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="field"><label for="filter-type">乐器类型</label><select id="filter-type"><option value="">全部类型</option></select></div>
+      <div class="field"><label for="filter-city">城市</label><select id="filter-city"><option value="">全部城市</option></select></div>
+      <div class="field"><label for="filter-status">状态</label><select id="filter-status">
+        <option value="">全部状态</option>
+        <option value="available">可申请</option>
+        <option value="pending">申请中</option>
+        <option value="handed">已交接</option>
+      </select></div>
+      <button class="btn btn-ghost btn-sm" id="filter-reset">重置</button>
+    </div>
+    <div class="grid" id="instrument-grid"></div>
+  </section>
+
+  <!-- 乐器详情 -->
+  <section id="view-detail" class="view">
+    <button class="back-link" id="detail-back">← 返回乐器列表</button>
+    <div id="detail-content"></div>
+  </section>
+
+  <!-- 发布 -->
+  <section id="view-publish" class="view">
+    <div class="form-layout">
+      <form class="form-card" id="publish-form">
+        <div class="eyebrow">放手的人</div>
+        <h2>交出一件乐器</h2>
+        <p class="form-desc">写清楚它现在的状态，也写一段它陪你做过什么。如实描述，比把它说得完美更重要。</p>
+
+        <div class="form-row">
+          <div class="form-group"><label for="pub-name">乐器名称</label><input id="pub-name" type="text" required placeholder="如：雅马哈 F310 民谣吉他"></div>
+          <div class="form-group"><label for="pub-type">乐器类型</label><select id="pub-type" required></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="pub-city">所在城市</label><input id="pub-city" type="text" required placeholder="如：杭州"></div>
+          <div class="form-group"><label for="pub-shipping">寄往平台的方式</label>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="pub-shipping" value="包邮到平台" checked>包邮到平台</label>
+              <label class="choice"><input type="radio" name="pub-shipping" value="到付">到付</label>
+              <label class="choice"><input type="radio" name="pub-shipping" value="仅面交">仅面交</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group"><label for="pub-story">它陪我做过什么 <span class="hint">会原样展示给接手的人</span></label><textarea id="pub-story" required placeholder="一段真实的回忆、一次排练、一个夜晚……不必写得漂亮。"></textarea></div>
+        <div class="form-group"><label for="pub-flaws">瑕疵说明 <span class="hint">如实写，没有就写「无明显瑕疵」</span></label><textarea id="pub-flaws" required placeholder="如：琴颈有一处磕碰，不影响演奏；弦较旧，平台会更换。"></textarea></div>
+        <div class="form-group">
+          <label for="pub-image">实拍图 <span class="hint">可选，不上传则用占位插画</span></label>
+          <div class="upload">
+            <div class="upload-preview" id="pub-preview"></div>
+            <div class="upload-note">建议拍一张能看清整体与瑕疵的照片。图片只保存在你的浏览器里。<input type="file" id="pub-image" accept="image/*"></div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-nav="home">取消</button>
+          <button type="submit" class="btn">发布这件乐器</button>
+        </div>
+      </form>
+
+      <aside class="aside-note">
+        <h3>发布之前</h3>
+        <p>早期只接收可邮寄的小乐器：吉他、尤克里里、小提琴、长笛、口琴、键盘等。暂不接收钢琴、架子鼓等大件。</p>
+        <ul>
+          <li>平台当前只承诺<strong>清洁、换弦、调音</strong>，并附上检验结论。</li>
+          <li>乐器不标价、不交易；寄给接手人的运费由平台承担。</li>
+          <li>放手的人保留最终选择权，读过来信后再决定交给谁。</li>
+          <li>只识别是否同一人，不收集真实身份；原型阶段用昵称代替。</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 我的交接 -->
+  <section id="view-mine" class="view">
+    <div class="section-head" style="margin-top:48px">
+      <div>
+        <div class="eyebrow">交接记录</div>
+        <h2>我的交接</h2>
+        <p>快递单号是交接凭证。回传一张使用照片完全自愿。</p>
+      </div>
+    </div>
+    <div class="tabs">
+      <button id="tab-given" class="active">我放手的</button>
+      <button id="tab-taken">我接手的</button>
+    </div>
+    <div class="handoff-list" id="handoff-list"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span class="brand-mark">续声</span>
+  认真做音乐的人之间，把琴递下去。<br>
+  静态原型 · 数据仅保存在本机浏览器 · 无标价、无交易、无排行榜
+</footer>
+
+<!-- 申请弹窗 -->
+<div class="modal-mask" id="apply-mask" role="dialog" aria-modal="true" aria-labelledby="apply-title">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">接手的人</div>
+        <h2 id="apply-title">我想接手它</h2>
+      </div>
+      <button class="modal-close" id="apply-close" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-instrument" id="apply-instrument"></div>
+    <form id="apply-form">
+      <div class="form-group"><label for="apply-why">为什么想要它</label><textarea id="apply-why" required placeholder="它会用在哪里？对你意味着什么？"></textarea></div>
+      <div class="form-group"><label for="apply-music">你在做什么音乐</label><textarea id="apply-music" required placeholder="在练什么、写什么、和谁一起玩？"></textarea></div>
+      <div class="form-group"><label for="apply-contact">联系方式 <span class="hint">供放手的人与你直接沟通</span></label><input id="apply-contact" type="text" required placeholder="邮箱、微信号或其他方便的方式"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="apply-cancel">先不申请</button>
+        <button type="submit" class="btn">寄出申请</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var KEY_ITEMS = 'xusheng_instruments_v1';
+  var KEY_NICK = 'xusheng_nickname_v1';
+  var TYPES = ['吉他','尤克里里','小提琴','长笛','口琴','键盘'];
+  var SHIPPING_DESC = {
+    '包邮到平台':'放手的人包邮寄到平台；平台承担寄给你的运费',
+    '到付':'寄到平台运费到付；平台承担寄给你的运费',
+    '仅面交':'仅支持与放手的人当面交接，不走快递'
+  };
+  var STATUS_TEXT = {available:'可申请', pending:'申请中', handed:'已交接'};
+
+  // 渐变色板，全部本地生成，不依赖外部图床
+  var PALETTES = [
+    ['#EFE3D0','#D9C3A5'],
+    ['#E4EBE1','#C4D3C0'],
+    ['#F0E1D9','#D9BEB0'],
+    ['#E5E6DF','#C8CBBF'],
+    ['#EFE9D6','#D9CBA9'],
+    ['#E2E9E8','#C0D0CE']
+  ];
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function uid(){ return 'it_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7); }
+  function tracking(){
+    var prefixes = ['SF','YT','JD','ZT'];
+    var p = prefixes[Math.floor(Math.random()*prefixes.length)];
+    return p + String(Date.now()).slice(-8) + String(Math.floor(1000+Math.random()*9000));
+  }
+  function paletteFor(type, id){
+    var i = TYPES.indexOf(type);
+    if(i < 0) i = (id || '').length % PALETTES.length;
+    return PALETTES[i % PALETTES.length];
+  }
+
+  // 本地 SVG 乐器插画
+  var artSeq = 0;
+  function artSVG(type, id, image){
+    var pal = paletteFor(type, id);
+    if(image){
+      return '<img src="' + image + '" alt="乐器实拍图">';
+    }
+    var gid = 'g_' + (++artSeq);
+    var shapes = {
+      '吉他':'<g transform="translate(90,44) rotate(-24 90 110)" fill="none" stroke="#5A4635" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+
+        '<path d="M78 96 C54 84 34 100 38 126 C41 146 60 152 68 166 C76 182 64 198 78 210 C92 222 116 218 124 198 C130 183 118 168 126 152 C136 132 128 96 104 96 Z" fill="rgba(255,252,246,.42)"/>'+
+        '<circle cx="82" cy="146" r="11" stroke-width="2"/>'+
+        '<rect x="92" y="18" width="14" height="80" rx="2" fill="rgba(255,252,246,.35)"/>'+
+        '<path d="M90 16 h18 l-2 -12 h-14 z"/>'+
+        '<path d="M95 98 v98 M99 98 v100 M103 98 v98"/>'+
+        '<path d="M70 170 h36" stroke-width="3"/>'+
+        '</g>',
+      '尤克里里':'<g transform="translate(112,58) rotate(-22 80 100)" fill="none" stroke="#5A4635" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+
+        '<path d="M66 106 C48 98 32 112 36 132 C39 148 56 154 60 168 C64 182 58 194 72 200 C88 206 104 196 104 180 C104 166 92 158 96 142 C100 122 86 106 66 106 Z" fill="rgba(255,252,246,.42)"/>'+
+        '<circle cx="69" cy="146" r="8"/>'+
+        '<rect x="76" y="38" width="12" height="68" rx="2" fill="rgba(255,252,246,.35)"/>'+
+        '<path d="M74 36 h16 l-2 -10 h-12 z"/>'+
+        '<path d="M79 106 v86 M82 106 v88 M85 106 v86"/>'+
+        '</g>',
+      '小提琴':'<g transform="translate(120,26) rotate(-16 70 120)" fill="none" stroke="#5A4635" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+
+        '<path d="M56 122 C40 116 28 126 32 142 C35 154 48 158 50 168 C52 178 44 188 56 196 C70 204 88 196 88 182 C88 170 78 164 80 152 C82 138 72 122 56 122 Z" fill="rgba(255,252,246,.4)"/>'+
+        '<path d="M48 142 q-5 12 0 22 M72 142 q5 12 0 22" stroke-width="1.6"/>'+
+        '<rect x="58" y="62" width="10" height="60" rx="1.5" fill="rgba(255,252,246,.35)"/>'+
+        '<path d="M55 60 c-8 -8 4 -18 13 -14 c8 3 6 12 -2 12"/>'+
+        '<path d="M60 122 v70 M63 122 v70 M66 122 v70"/>'+
+        '<path d="M18 208 L130 108" stroke-width="1.8"/>'+
+        '</g>',
+      '长笛':'<g transform="translate(38,108) rotate(-10 110 40)" fill="none" stroke="#5A4635" stroke-width="2.2" stroke-linecap="round">'+
+        '<rect x="14" y="30" width="200" height="16" rx="8" fill="rgba(255,252,246,.45)"/>'+
+        '<circle cx="52" cy="38" r="4"/><circle cx="74" cy="38" r="4"/><circle cx="96" cy="38" r="4"/>'+
+        '<circle cx="134" cy="38" r="4"/><circle cx="156" cy="38" r="4"/><circle cx="178" cy="38" r="4"/>'+
+        '<path d="M14 30 l-8 -3 v22 l8 -3" fill="rgba(255,252,246,.35)"/>'+
+        '</g>',
+      '口琴':'<g transform="translate(54,102) rotate(-8 90 40)" fill="none" stroke="#5A4635" stroke-width="2.2" stroke-linejoin="round">'+
+        '<rect x="10" y="18" width="164" height="48" rx="9" fill="rgba(255,252,246,.46)"/>'+
+        '<path d="M10 34 h164 M10 50 h164" stroke-width="1.4"/>'+
+        '<g stroke-width="2"><path d="M28 34 v16 M46 34 v16 M64 34 v16 M82 34 v16 M100 34 v16 M118 34 v16 M136 34 v16 M154 34 v16"/></g>'+
+        '</g>',
+      '键盘':'<g transform="translate(30,82) rotate(-6 120 60)" fill="none" stroke="#5A4635" stroke-width="2.2" stroke-linejoin="round">'+
+        '<rect x="8" y="16" width="224" height="86" rx="8" fill="rgba(255,252,246,.46)"/>'+
+        '<rect x="18" y="26" width="204" height="12" rx="3"/>'+
+        '<path d="M18 44 h204 M18 94 h204"/>'+
+        '<g stroke-width="1.6"><path d="M40 44 v50 M62 44 v50 M84 44 v50 M106 44 v50 M128 44 v50 M150 44 v50 M172 44 v50 M194 44 v50"/></g>'+
+        '<g fill="#5A4635" stroke="none"><rect x="33" y="44" width="12" height="28" rx="1"/><rect x="55" y="44" width="12" height="28" rx="1"/>'+
+        '<rect x="99" y="44" width="12" height="28" rx="1"/><rect x="121" y="44" width="12" height="28" rx="1"/><rect x="143" y="44" width="12" height="28" rx="1"/>'+
+        '<rect x="187" y="44" width="12" height="28" rx="1"/></g>'+
+        '</g>'
+    };
+    return '<svg viewBox="0 0 280 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(type) + '插画">'+
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">'+
+      '<stop offset="0%" stop-color="' + pal[0] + '"/><stop offset="100%" stop-color="' + pal[1] + '"/>'+
+      '</linearGradient></defs>'+
+      '<rect width="280" height="230" fill="url(#' + gid + ')"/>'+
+      '<circle cx="230" cy="40" r="56" fill="rgba(255,255,255,.18)"/>'+
+      '<circle cx="38" cy="198" r="44" fill="rgba(74,56,43,.05)"/>'+
+      (shapes[type] || shapes['吉他']) +
+      '</svg>';
+  }
+
+  // 回传照片的默认占位（本地 SVG data URI）
+  var DEFAULT_PHOTO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">'+
+    '<rect width="160" height="120" fill="#DCE5DA"/>'+
+    '<rect x="12" y="78" width="136" height="30" fill="#C5B8A5"/>'+
+    '<circle cx="80" cy="66" r="26" fill="#6D5C4B"/>'+
+    '<path d="M80 40 v52 M74 46 l6 -14 6 14" stroke="#F6F2E9" stroke-width="3" fill="none"/>'+
+    '<text x="80" y="112" text-anchor="middle" font-size="11" fill="#4A382B" font-family="serif">使用中的样子</text></svg>'
+  );
+
+  function seed(){
+    var now = Date.now();
+    return [
+      {
+        id:'seed_1', name:'雅马哈 F310 民谣吉他', type:'吉他', city:'杭州',
+        story:'大学时在天台弹了三年，后来换了琴，它一直在墙角安静待着。',
+        fullStory:'大二那年用第一份家教工资把它背回宿舍。后来天台、操场、毕业晚会，它都在。工作之后搬了四次家，琴盒上还留着搬家的胶带印。现在我有了一把更顺手的琴，不想让它继续在柜子里沉默。',
+        flaws:'琴身侧面有一道浅划痕，面板右下角有一点磕碰；品丝略有磨损，不影响按弦。原弦已旧，平台会换一套新弦。',
+        inspection:'已清洁、换弦、调音，可正常演奏。',
+        shipping:'包邮到平台', image:'', status:'available',
+        owner:'许临', applicant:'', applyWhy:'', applyMusic:'', contact:'',
+        inboundTracking:'', outboundTracking:'', feedbackPhoto:'', createdAt:now-900000
+      },
+      {
+        id:'seed_2', name:'红棉 21 寸尤克里里', type:'尤克里里', city:'成都',
+        story:'陪我写过十几首小调，声音轻，适合清晨。',
+        fullStory:'最开始只是想学个容易上手的东西，结果它成了我写歌的起点。清晨泡一杯茶，四根弦随便拨一拨，很多旋律就是这么来的。后来开始弹吉他，它就被搁在书架边了。希望下一个把它抱起来的人，也愿意随便拨一拨。',
+        flaws:'琴头有一处很小的掉漆，弦钮转动稍紧，调音后能稳定保持。',
+        inspection:'已清洁、换弦、调音，可正常演奏。',
+        shipping:'到付', image:'', status:'available',
+        owner:'阿枝', applicant:'', applyWhy:'', applyMusic:'', contact:'',
+        inboundTracking:'', outboundTracking:'', feedbackPhoto:'', createdAt:now-800000
+      },
+      {
+        id:'seed_3', name:'手工练习小提琴 4/4', type:'小提琴', city:'南京',
+        story:'从第一次拉空弦到考完业余十级，都是它。',
+        fullStory:'父亲在旧货市场挑的，琴码有点歪，弓毛也换过两次。练琴那些年被邻居敲过墙，也被夸过几次。现在手指更习惯了另一把琴，希望这把还能继续被认真拉响，而不是只当摆设。',
+        flaws:'腮托边缘磨损较明显，琴身有正常使用痕迹；弓毛需要定期松香，已做基础清洁。',
+        inspection:'已清洁、调音，可正常演奏；未做琴码与音柱深度调整。',
+        shipping:'包邮到平台', image:'', status:'available',
+        owner:'周砚', applicant:'', applyWhy:'', applyMusic:'', contact:'',
+        inboundTracking:'', outboundTracking:'', feedbackPhoto:'', createdAt:now-700000
+      },
+      {
+        id:'seed_4', name:'C 调六孔长笛', type:'长笛', city:'上海',
+        story:'在社区乐团坐了四年第二声部，合奏时最安静也最要紧的位置。',
+        fullStory:'它不算贵，但很稳。每周三晚上的排练，我从包里把它取出来，擦干净再装好，成了一种习惯。乐团散了以后，我暂时没有再吹的机会，希望它去到一个还会每周打开琴盒的人手里。',
+        flaws:'管身有细微指纹氧化痕迹，按键垫状态尚可，低音区个别键需稍用力按实。',
+        inspection:'已清洁、调试，可正常演奏；未更换按键垫。',
+        shipping:'仅面交', image:'', status:'available',
+        owner:'沈知白', applicant:'', applyWhy:'', applyMusic:'', contact:'',
+        inboundTracking:'', outboundTracking:'', feedbackPhoto:'', createdAt:now-600000
+      },
+      {
+        id:'seed_5', name:'布鲁斯十孔口琴 C 调', type:'口琴', city:'广州',
+        story:'通勤地铁上练压音，被邻座笑过，也被搭过话。',
+        fullStory:'很小一件，塞在口袋里跟了我两年。下班路上吹一段，累的时候会松一点。后来开始学萨克斯，口琴就留在抽屉里了。想交给一个愿意随身带着它的人。',
+        flaws:'盖板有轻微氧化，吹孔边缘正常；已做清洁，无堵塞。',
+        inspection:'已清洁、调试，可正常演奏。',
+        shipping:'包邮到平台', image:'', status:'available',
+        owner:'林可', applicant:'', applyWhy:'', applyMusic:'', contact:'',
+        inboundTracking:'', outboundTracking:'', feedbackPhoto:'', createdAt:now-500000
+      },
+      {
+        id:'seed_6', name:'61 键电子键盘', type:'键盘', city:'北京',
+        story:'租来的小房间里，它占了一整面墙，也撑住了那些晚上。',
+        fullStory:'刚到北京那年买的，一个人住，晚上戴耳机练和弦与编曲。它陪我熬过很长一段不太确定的日子。现在搬家带不走，也不想随手处理掉，希望有谁把它接过去，继续在夜里亮着。',
+        flaws:'机身右上角有一处磕痕，一个白键回弹略慢；电源与踏板齐全，具体状态已在说明里写清。',
+        inspection:'已清洁、调试，可正常演奏；未做电路检修与零件更换。',
+        shipping:'仅面交', image:'', status:'available',
+        owner:'陈末', applicant:'', applyWhy:'', applyMusic:'', contact:'',
+        inboundTracking:'', outboundTracking:'', feedbackPhoto:'', createdAt:now-400000
+      },
+      {
+        id:'seed_7', name:'古典吉他 · 云杉面板', type:'吉他', city:'苏州',
+        story:'练《爱的罗曼史》练了整整一个夏天，指腹磨出过茧。',
+        fullStory:'它比我更耐心。考完级之后我转向了电吉他，它一直被好好放在琴盒里。写这张卡片的时候又打开琴盒闻了一下木头味，还是决定让它继续走。',
+        flaws:'琴颈背面有轻微摩擦痕，面板无裂纹；已换新弦。',
+        inspection:'已清洁、换弦、调音，可正常演奏。',
+        shipping:'包邮到平台', image:'', status:'pending', stage:'等待放手的人确认',
+        owner:'温叙', applicant:'阿青',
+        applyWhy:'我一直在练古典指法，手里这把琴弦距偏高，很想认真接住一把适合练基础练习曲的琴，也会好好保养它。',
+        applyMusic:'目前跟老师学古典吉他，每天练一小时卡尔卡西，周末和两位朋友做小型室内合奏。',
+        contact:'qing@example.com',
+        inboundTracking:'', outboundTracking:'', feedbackPhoto:'', createdAt:now-300000
+      },
+      {
+        id:'seed_8', name:'旅行者 mini 吉他 36 寸', type:'吉他', city:'厦门',
+        story:'带它去过三座城市，最后一次是在海边的小旅馆里弹到天黑。',
+        fullStory:'买它是为了出行方便，结果最快的那两年反而没怎么带出门。后来一次海边短住，把它放在窗边弹了整个傍晚。现在琴换大了，它该去下一段路上。',
+        flaws:'背侧板有一处小磕碰，不影响音色与演奏。',
+        inspection:'已清洁、换弦、调音，可正常演奏。',
+        shipping:'包邮到平台', image:'', status:'handed', stage:'已签收',
+        owner:'江屿', applicant:'阿青',
+        applyWhy:'经常出差，想要一把能随身带的小琴，在酒店房间里安静练一会儿。',
+        applyMusic:'写民谣，也在做几首和朋友的合唱编曲，需要一把随时能拿起来的琴。',
+        contact:'qing@example.com',
+        inboundTracking:'YT88264109', outboundTracking:'SF77420918',
+        feedbackPhoto:DEFAULT_PHOTO, createdAt:now-200000
+      }
+    ];
+  }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY_ITEMS);
+      if(raw){ var arr = JSON.parse(raw); if(Array.isArray(arr) && arr.length) return arr; }
+    }catch(e){}
+    var s = seed();
+    save(s);
+    return s;
+  }
+  function save(items){
+    try{ localStorage.setItem(KEY_ITEMS, JSON.stringify(items)); }
+    catch(e){ toast('浏览器存储空间不足，图片可能未能保存'); }
+  }
+  function getNick(){
+    try{ return localStorage.getItem(KEY_NICK) || '阿青'; }catch(e){ return '阿青'; }
+  }
+  function setNick(v){
+    try{ localStorage.setItem(KEY_NICK, v); }catch(e){}
+  }
+
+  var items = load();
+  var nick = getNick();
+  var currentView = 'home';
+  var currentDetailId = null;
+  var applyTargetId = null;
+  var mineTab = 'given';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var toastTimer;
+  function toast(msg){
+    var el = $('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2800);
+  }
+
+  function navigate(view){
+    currentView = view;
+    var views = document.querySelectorAll('.view');
+    for(var i=0;i<views.length;i++) views[i].classList.remove('active');
+    $('view-' + view).classList.add('active');
+    var navs = document.querySelectorAll('.nav button');
+    for(var j=0;j<navs.length;j++){
+      navs[j].classList.toggle('active', navs[j].getAttribute('data-nav') === view ||
+        (view === 'detail' && navs[j].getAttribute('data-nav') === 'list'));
+    }
+    render();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function statusPill(it){
+    return '<span class="pill ' + it.status + '">' + (STATUS_TEXT[it.status] || '可申请') + '</span>';
+  }
+  function shippingTag(it){
+    if(it.status === 'handed') return '<span>已完成交接</span>';
+    if(it.shipping === '仅面交') return '<span class="ship-tag">仅面交</span>';
+    return '<span class="ship-tag">' + esc(it.shipping) + ' · 平台承担寄出运费</span>';
+  }
+  function cardHTML(it){
+    return '<article class="card" data-open="' + esc(it.id) + '">'+
+      '<div class="card-art">' + artSVG(it.type, it.id, it.image) +
+        '<span class="tag">' + esc(it.type) + '</span>' + statusPill(it) +
+      '</div>'+
+      '<div class="card-body">'+
+        '<h3>' + esc(it.name) + '</h3>'+
+        '<p class="card-line">' + esc(it.story) + '</p>'+
+        '<div class="card-meta"><span>' + esc(it.city) + '</span>' + shippingTag(it) + '</div>'+
+      '</div></article>';
+  }
+
+  function renderStats(){
+    var handed = items.filter(function(i){ return i.status === 'handed'; }).length;
+    var owners = {};
+    items.forEach(function(i){ if(i.owner) owners[i.owner] = 1; });
+    var photos = items.filter(function(i){ return !!i.feedbackPhoto; }).length;
+    $('stat-handed').textContent = handed;
+    $('stat-owners').textContent = Object.keys(owners).length;
+    $('stat-photos').textContent = photos;
+  }
+
+  function renderHome(){
+    renderStats();
+    var available = items.filter(function(i){ return i.status === 'available'; }).slice(0,3);
+    $('home-preview').innerHTML = available.length
+      ? available.map(cardHTML).join('')
+      : '<div class="empty" style="grid-column:1/-1"><p>暂时没有等待接手的乐器。</p></div>';
+  }
+
+  function syncFilterOptions(){
+    var types = {}, cities = {};
+    items.forEach(function(i){ types[i.type]=1; cities[i.city]=1; });
+    var t = $('filter-type'), c = $('filter-city');
+    var tv = t.value, cv = c.value;
+    t.innerHTML = '<option value="">全部类型</option>' + Object.keys(types).map(function(x){ return '<option value="'+esc(x)+'">'+esc(x)+'</option>'; }).join('');
+    c.innerHTML = '<option value="">全部城市</option>' + Object.keys(cities).map(function(x){ return '<option value="'+esc(x)+'">'+esc(x)+'</option>'; }).join('');
+    t.value = tv; c.value = cv;
+    if(!$('pub-type').options.length){
+      $('pub-type').innerHTML = '<option value="">请选择类型</option>' + TYPES.map(function(x){ return '<option value="'+esc(x)+'">'+esc(x)+'</option>'; }).join('');
+    }
+  }
+
+  function renderList(){
+    syncFilterOptions();
+    var ft = $('filter-type').value, fc = $('filter-city').value, fs = $('filter-status').value;
+    var list = items.filter(function(i){
+      return (!ft || i.type === ft) && (!fc || i.city === fc) && (!fs || i.status === fs);
+    });
+    $('instrument-grid').innerHTML = list.length
+      ? list.map(cardHTML).join('')
+      : '<div class="empty" style="grid-column:1/-1"><strong>没有符合条件的乐器</strong><p>换一个筛选条件试试，或看看全部。</p></div>';
+  }
+
+  function renderDetail(){
+    var it = items.find(function(x){ return x.id === currentDetailId; });
+    if(!it){ $('detail-content').innerHTML = '<div class="empty"><p>这件乐器已不在列表中。</p></div>'; return; }
+    var canApply = it.status === 'available';
+    var btnLabel = canApply ? '我想接手它' : (it.status === 'pending' ? '已有申请，正在交接中' : '已完成交接');
+    $('detail-content').innerHTML =
+      '<div class="detail">'+
+        '<div class="detail-art">' + artSVG(it.type, it.id, it.image) + '</div>'+
+        '<div class="detail-info">'+
+          '<div class="tags"><span class="tag">' + esc(it.type) + '</span><span class="pill">' + esc(it.city) + '</span>' + statusPill(it) + '</div>'+
+          '<h1>' + esc(it.name) + '</h1>'+
+          '<p class="detail-owner">由放手的人 · ' + esc(it.owner) + ' 交出</p>'+
+          '<div class="detail-block story"><h4>它陪我做过什么</h4><p>' + esc(it.fullStory || it.story) + '</p></div>'+
+          '<div class="detail-block"><h4>检验结论</h4><p class="inspection">' + esc(it.inspection || '已清洁、调音，可正常演奏。') + '</p></div>'+
+          '<div class="detail-block"><h4>瑕疵说明</h4><p>' + esc(it.flaws || '无明显瑕疵。') + '</p></div>'+
+          '<div class="detail-block"><h4>运费方式</h4><p>' + esc(SHIPPING_DESC[it.shipping] || '由放手的人寄到平台；平台承担寄给你的运费') + '</p></div>'+
+          '<div class="detail-actions">'+
+            '<button class="btn" id="detail-apply" ' + (canApply ? '' : 'disabled') + '>' + btnLabel + '</button>'+
+            (canApply ? '<span class="detail-footnote" style="margin:0">放手的人保留最终选择权</span>' : '')+
+          '</div>'+
+        '</div>'+
+      '</div>';
+    var btn = $('detail-apply');
+    if(btn && canApply) btn.addEventListener('click', function(){ openApply(it.id); });
+  }
+
+  function handoffCardHTML(it, isGiven){
+    var statusLine = it.status === 'handed' ? '已签收 · 交接完成'
+      : (it.status === 'pending' ? (it.stage || '等待放手的人确认') : '等待有人接手');
+    var trackingLabel = isGiven ? '寄往平台单号' : '平台寄出单号';
+    var tracking = isGiven ? it.inboundTracking : it.outboundTracking;
+    var actions = '';
+    if(isGiven && it.status === 'available' && it.shipping !== '仅面交' && !it.inboundTracking){
+      actions = '<button class="btn btn-ghost btn-sm" data-sim="inbound" data-id="'+esc(it.id)+'">模拟：已寄往平台</button>';
+    }
+    if(!isGiven && it.status === 'pending'){
+      if(it.stage === '等待放手的人确认'){
+        actions = '<button class="btn btn-ghost btn-sm" data-sim="confirm" data-id="'+esc(it.id)+'">模拟：放手的人确认</button>';
+      } else if(it.stage === '平台已寄出'){
+        actions = '<button class="btn btn-ghost btn-sm" data-sim="deliver" data-id="'+esc(it.id)+'">模拟：已签收</button>';
+      }
+    }
+    var photoBlock = '';
+    if(!isGiven && it.status === 'handed'){
+      photoBlock = it.feedbackPhoto
+        ? '<div class="photo-feedback"><img src="'+esc(it.feedbackPhoto)+'" alt="使用照片"><span>已回传使用照片 · 闭环完成，谢谢。</span>'+
+          '<button class="btn-text" data-rephoto="'+esc(it.id)+'">换一张</button></div>'
+        : '<div class="photo-feedback"><span>已签收。愿意的话，发一张它使用中的照片吧（完全自愿）。</span>'+
+          '<label class="btn btn-sm" style="margin:0">上传使用照片<input type="file" accept="image/*" data-photo="'+esc(it.id)+'" class="sr-only"></label></div>';
+    }
+    var extra = '';
+    if(!isGiven && it.status === 'pending' && it.applyWhy){
+      extra = '<div class="detail-block" style="margin-top:14px"><h4>我写的申请</h4><p>'+esc(it.applyWhy)+'</p></div>';
+    }
+    return '<article class="handoff">'+
+      '<div class="handoff-art">' + artSVG(it.type, it.id, it.image) + '</div>'+
+      '<div>'+
+        '<div class="handoff-head"><h3>'+esc(it.name)+'</h3>'+statusPill(it)+'<span class="pill">'+esc(statusLine)+'</span></div>'+
+        '<p class="handoff-story">' + esc(it.story) + '</p>'+
+        '<div class="handoff-meta">'+
+          '<div>放手的人：<strong>'+esc(it.owner || '—')+'</strong></div>'+
+          (isGiven ? '<div>接手的人：<strong>'+esc(it.applicant || '待选择')+'</strong></div>' : '')+
+          '<div>'+trackingLabel+'：<strong>'+(tracking ? '<span class="tracking">'+esc(tracking)+'</span>' : '待寄出')+'</strong></div>'+
+          '<div>城市：<strong>'+esc(it.city)+'</strong></div>'+
+        '</div>'+
+        extra +
+        '<div class="handoff-actions">'+actions+
+          (it.status !== 'handed' ? '<button class="btn-text" data-open="'+esc(it.id)+'">查看乐器详情</button>' : '')+
+        '</div>'+
+        photoBlock +
+      '</div>'+
+    '</article>';
+  }
+
+  function renderMine(){
+    $('tab-given').classList.toggle('active', mineTab === 'given');
+    $('tab-taken').classList.toggle('active', mineTab === 'taken');
+    var list = items.filter(function(i){
+      return mineTab === 'given' ? (i.owner === nick) : (i.applicant === nick);
+    });
+    $('handoff-list').innerHTML = list.length
+      ? list.map(function(i){ return handoffCardHTML(i, mineTab === 'given'); }).join('')
+      : '<div class="empty"><strong>' + (mineTab === 'given' ? '还没有交出的乐器' : '还没有申请中的乐器') + '</strong>'+
+        '<p>' + (mineTab === 'given' ? '填好一件乐器的故事，就可以把它交给下一个人。' : '去乐器列表里看看，哪一件的故事打动了你。') + '</p></div>';
+  }
+
+  function render(){
+    if(currentView === 'home') renderHome();
+    else if(currentView === 'list') renderList();
+    else if(currentView === 'detail') renderDetail();
+    else if(currentView === 'mine') renderMine();
+    if(currentView === 'publish') syncFilterOptions();
+  }
+
+  // 申请弹窗
+  function openApply(id){
+    var it = items.find(function(x){ return x.id === id; });
+    if(!it) return;
+    applyTargetId = id;
+    $('apply-instrument').innerHTML = '你想接手：<strong>' + esc(it.name) + '</strong> · ' + esc(it.type) + ' · ' + esc(it.city);
+    $('apply-mask').classList.add('open');
+    $('apply-why').focus();
+  }
+  function closeApply(){
+    $('apply-mask').classList.remove('open');
+    applyTargetId = null;
+  }
+
+  // 图片压缩后存 localStorage
+  function readImage(file, maxSide, cb){
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e){
+      var img = new Image();
+      img.onload = function(){
+        var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        var w = Math.max(1, Math.round(img.width * scale));
+        var h = Math.max(1, Math.round(img.height * scale));
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // 事件绑定
+  document.addEventListener('click', function(e){
+    var navBtn = e.target.closest('[data-nav]');
+    if(navBtn){ navigate(navBtn.getAttribute('data-nav')); return; }
+    var openBtn = e.target.closest('[data-open]');
+    if(openBtn){
+      currentDetailId = openBtn.getAttribute('data-open');
+      navigate('detail');
+      return;
+    }
+    var simBtn = e.target.closest('[data-sim]');
+    if(simBtn){
+      var id = simBtn.getAttribute('data-id'), act = simBtn.getAttribute('data-sim');
+      var it = items.find(function(x){ return x.id === id; });
+      if(!it) return;
+      if(act === 'inbound'){
+        it.inboundTracking = tracking();
+        toast('已记录寄往平台的快递单号：' + it.inboundTracking);
+      } else if(act === 'confirm'){
+        it.stage = '平台已寄出';
+        if(!it.inboundTracking) it.inboundTracking = tracking();
+        if(it.shipping !== '仅面交') it.outboundTracking = tracking();
+        toast('放手的人已确认，平台已寄出');
+      } else if(act === 'deliver'){
+        it.status = 'handed';
+        it.stage = '已签收';
+        if(!it.outboundTracking) it.outboundTracking = tracking();
+        toast('已签收，交接完成。可以自愿回传一张使用照片。');
+      }
+      save(items); render(); return;
+    }
+    var rephoto = e.target.closest('[data-rephoto]');
+    if(rephoto){
+      var inp = $('rephoto-input');
+      inp.setAttribute('data-photo', rephoto.getAttribute('data-rephoto'));
+      inp.value = '';
+      inp.click();
+    }
+  });
+
+  $('detail-back').addEventListener('click', function(){ navigate('list'); });
+  $('filter-reset').addEventListener('click', function(){
+    $('filter-type').value = ''; $('filter-city').value = ''; $('filter-status').value = '';
+    renderList();
+  });
+  $('filter-type').addEventListener('change', renderList);
+  $('filter-city').addEventListener('change', renderList);
+  $('filter-status').addEventListener('change', renderList);
+
+  $('tab-given').addEventListener('click', function(){ mineTab = 'given'; renderMine(); });
+  $('tab-taken').addEventListener('click', function(){ mineTab = 'taken'; renderMine(); });
+
+  $('nickname').value = nick;
+  $('nickname').addEventListener('input', function(){
+    nick = this.value.trim() || '访客';
+    setNick(nick);
+    if(currentView === 'mine') renderMine();
+  });
+
+  $('apply-close').addEventListener('click', closeApply);
+  $('apply-cancel').addEventListener('click', closeApply);
+  $('apply-mask').addEventListener('click', function(e){ if(e.target === $('apply-mask')) closeApply(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeApply(); });
+  $('apply-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var it = items.find(function(x){ return x.id === applyTargetId; });
+    if(!it || it.status !== 'available') return;
+    it.status = 'pending';
+    it.stage = '等待放手的人确认';
+    it.applicant = nick;
+    it.applyWhy = $('apply-why').value.trim();
+    it.applyMusic = $('apply-music').value.trim();
+    it.contact = $('apply-contact').value.trim();
+    save(items);
+    this.reset();
+    closeApply();
+    toast('申请已寄出，可在「我的交接 · 我接手的」查看状态');
+    mineTab = 'taken';
+    navigate('mine');
+  });
+
+  var pubImageData = '';
+  $('pub-image').addEventListener('change', function(){
+    var file = this.files && this.files[0];
+    if(!file) return;
+    readImage(file, 1000, function(data){
+      pubImageData = data;
+      $('pub-preview').innerHTML = '<img src="'+data+'" alt="预览">';
+    });
+  });
+  $('publish-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('pub-name').value.trim();
+    var type = $('pub-type').value;
+    var city = $('pub-city').value.trim();
+    var story = $('pub-story').value.trim();
+    var flaws = $('pub-flaws').value.trim();
+    var shipping = (document.querySelector('input[name=pub-shipping]:checked') || {}).value || '包邮到平台';
+    if(!name || !type || !city || !story || !flaws) return;
+    var newItem = {
+      id: uid(), name:name, type:type, city:city, story:story, fullStory:story,
+      flaws:flaws,
+      inspection:'待平台检验；当前仅承诺清洁、换弦、调音，完成后会附检验结论。',
+      shipping:shipping, image:pubImageData, status:'available',
+      owner:nick, applicant:'', applyWhy:'', applyMusic:'', contact:'',
+      inboundTracking:'', outboundTracking:'', feedbackPhoto:'', createdAt:Date.now()
+    };
+    items.unshift(newItem);
+    save(items);
+    this.reset();
+    $('pub-preview').innerHTML = '';
+    pubImageData = '';
+    toast('已发布，这件乐器现在在列表最前面');
+    navigate('list');
+  });
+
+  // 回传照片事件（含「换一张」）
+  var rephotoInput = document.createElement('input');
+  rephotoInput.type = 'file';
+  rephotoInput.accept = 'image/*';
+  rephotoInput.id = 'rephoto-input';
+  rephotoInput.className = 'sr-only';
+  document.body.appendChild(rephotoInput);
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if(t.type !== 'file' || !t.hasAttribute('data-photo')) return;
+    var id = t.getAttribute('data-photo');
+    var file = t.files && t.files[0];
+    if(!file) return;
+    readImage(file, 800, function(data){
+      var it = items.find(function(x){ return x.id === id; });
+      if(!it) return;
+      it.feedbackPhoto = data;
+      save(items);
+      renderMine();
+      toast('使用照片已回传，这次交接闭环了');
+    });
+  });
+
+  syncFilterOptions();
+  render();
+})();
+</script>
+</body>
+</html>
