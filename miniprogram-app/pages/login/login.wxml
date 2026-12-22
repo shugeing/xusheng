@@ -1,0 +1,10 @@
+<view class="page-wrap">
+  <view class="eyebrow">确认同一人</view>
+  <view class="h2 serif">{{title}}</view>
+  <view class="muted desc">{{desc}}</view>
+  <view class="note" wx:if="{{showNote}}">
+    <view>只识别是否同一人，不收集头像昵称、手机号或真实身份。</view>
+    <view>确认后回到网页即可继续。</view>
+  </view>
+  <button wx:if="{{canRetry}}" class="btn retry" bindtap="confirm">重新确认</button>
+</view>

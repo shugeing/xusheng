@@ -7,7 +7,8 @@
         { "name": "交出乐器", "pathName": "pages/publish/publish", "query": "", "scene": null, "launchMode": "default" },
         { "name": "我的交接", "pathName": "pages/mine/mine", "query": "", "scene": null, "launchMode": "default" },
         { "name": "乐器详情", "pathName": "pages/detail/detail", "query": "id=seed_1", "scene": null, "launchMode": "default" },
-        { "name": "申请接手", "pathName": "pages/apply/apply", "query": "id=seed_1", "scene": null, "launchMode": "default" }
+        { "name": "申请接手", "pathName": "pages/apply/apply", "query": "id=seed_1", "scene": null, "launchMode": "default" },
+        { "name": "扫码确认", "pathName": "pages/login/login", "query": "scene=demo_ticket_32hex_value_0000001", "scene": null, "launchMode": "default" }
       ]
     }
   }

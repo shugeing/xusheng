@@ -5,7 +5,8 @@
     "pages/publish/publish",
     "pages/mine/mine",
     "pages/detail/detail",
-    "pages/apply/apply"
+    "pages/apply/apply",
+    "pages/login/login"
   ],
   "window": {
     "navigationBarTitleText": "续声",
