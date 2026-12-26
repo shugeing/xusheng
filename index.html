@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#2F4B3F">
+<meta name="theme-color" content="#1D3E70">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="续声纪">
@@ -12,18 +12,22 @@
 <title>续声纪 Play On · 乐器交接平台</title>
 <style>
 :root{
-  --paper:#F6F2E9;
-  --paper-2:#FCF9F3;
-  --paper-3:#EFE9DC;
-  --ink:#4A382B;
-  --ink-soft:#7C7062;
-  --green:#2F4B3F;
-  --green-dark:#243A31;
-  --green-soft:#E8EFE9;
-  --line:#E3DACB;
-  --radius:16px;
-  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --paper:#F1F5F8;
+  --paper-2:#F9FBFC;
+  --paper-3:#E5EDF3;
+  --ink:#162536;
+  --ink-soft:#465A6E;
+  --ink-3:#788B9C;
+  --green:#1D3E70;
+  --green-dark:#152E55;
+  --green-soft:#E6EEF7;
+  --line:#C9D8E3;
+  --line-soft:#DCE6EE;
+  --redline:#D94E36;
+  --radius:2px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -35,7 +39,7 @@ body{
   line-height:1.75;
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:.03em;margin:0;color:var(--ink)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;letter-spacing:.01em;margin:0;color:var(--ink)}
 button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -44,117 +48,185 @@ a{color:inherit;text-decoration:none}
 /* Header */
 .site-header{
   position:sticky;top:0;z-index:40;
-  background:rgba(246,242,233,.92);
+  background:rgba(249,251,252,.94);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
 .header-inner{
-  max-width:1120px;margin:0 auto;padding:14px 28px;
+  max-width:1180px;margin:0 auto;padding:0 28px;min-height:78px;
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
 }
-.brand{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0}
+.brand{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0}
 .brand-icon{width:34px;height:34px;flex:none}
-.brand-mark{font-family:var(--serif);font-size:25px;letter-spacing:.18em;color:var(--green)}
-.brand-sub{font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
-.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.brand-mark{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.12em;color:var(--ink)}
+.brand-sub{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.12em;margin-top:2px}
+.nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .nav button{
-  border:0;background:none;padding:8px 14px;border-radius:999px;
-  font-size:14px;color:var(--ink-soft);transition:.18s;
+  border:0;background:none;padding:8px 0;border-radius:0;
+  font-size:14px;color:var(--ink-soft);transition:.18s;position:relative;
 }
-.nav button:hover{color:var(--ink);background:var(--paper-3)}
-.nav button.active{color:var(--green);background:var(--green-soft);font-weight:600}
+.nav button:hover{color:var(--ink)}
+.nav button.active{color:var(--green);font-weight:700}
+.nav button.active::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--redline)}
+.nav .nav-tag{font-family:var(--mono);font-size:9px;color:var(--redline);vertical-align:super;margin-left:2px}
+.header-right{display:flex;align-items:center;gap:12px}
 .identity{
   display:flex;align-items:center;gap:8px;
-  padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);
-  font-size:12px;color:var(--ink-soft);
+  padding:7px 12px;border:1px solid var(--line);border-radius:0;background:var(--paper);
+  font-size:11px;color:var(--ink-3);font-family:var(--mono);
 }
 .identity label{white-space:nowrap}
 .identity input{
   width:88px;border:0;background:transparent;outline:none;
-  font-size:13px;color:var(--ink);text-align:center;
+  font-size:12.5px;color:var(--ink);text-align:left;
   border-bottom:1px dashed var(--line);padding:1px 2px;
 }
-.identity input:focus{border-bottom-color:var(--green)}
+.identity input:focus{border-bottom-color:var(--redline)}
 .identity .qr-entry{border:0;background:none;color:var(--green);font-size:12px;padding:0 2px;text-decoration:underline;text-underline-offset:3px}
+.btn-header{
+  border:0;background:var(--green);color:var(--paper-2);border-radius:0;
+  padding:10px 18px;font-size:13px;font-weight:600;letter-spacing:.04em;
+}
+.btn-header:hover{background:var(--green-dark)}
+.tech-strip{
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  background:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  color:var(--ink-3);padding:7px 28px;
+}
+.tech-strip-inner{max-width:1124px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tech-strip .red{color:var(--redline)}
 .qr-box{text-align:center;padding:8px 0 4px}
-.qr-box img{width:210px;height:210px;display:block;margin:0 auto 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.qr-box img{width:210px;height:210px;display:block;margin:0 auto 14px;border:1px solid var(--line);border-radius:0;background:var(--paper)}
 .qr-box p{font-size:13px;color:var(--ink-soft);margin:0}
 
 /* Layout */
-main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
+main{max-width:1180px;margin:0 auto;padding:0 28px 96px}
 .view{display:none;animation:fade .25s ease}
 .view.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* Shared */
 .eyebrow{
-  font-size:12px;letter-spacing:.22em;color:var(--green);
-  text-transform:uppercase;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--green);
+  margin-bottom:24px;
 }
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--redline);flex:none}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border-radius:999px;padding:11px 24px;border:1px solid var(--green);
-  background:var(--green);color:#FBF9F3;font-size:14px;letter-spacing:.04em;
+  border-radius:0;padding:13px 26px;border:1px solid var(--green);
+  background:var(--green);color:var(--paper-2);font-size:14px;font-weight:600;letter-spacing:.04em;
   transition:.18s;
 }
 .btn:hover{background:var(--green-dark);border-color:var(--green-dark)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn-ghost{background:transparent;color:var(--green);border-color:var(--line)}
-.btn-ghost:hover{background:var(--green-soft);border-color:var(--green-soft)}
+.btn-ghost{background:var(--paper-2);color:var(--green);border-color:var(--green)}
+.btn-ghost:hover{background:var(--green-soft);border-color:var(--green)}
 .btn-sm{padding:7px 15px;font-size:12.5px}
-.btn-text{border:0;background:none;color:var(--green);padding:0;font-size:13px;text-decoration:underline;text-underline-offset:4px}
-.btn-text:hover{color:var(--green-dark)}
+.btn-text{border:0;background:none;color:var(--green);padding:0;font-size:12px;font-family:var(--mono);letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px}
+.btn-text:hover{color:var(--redline)}
 .pill{
   display:inline-flex;align-items:center;gap:5px;
-  padding:4px 11px;border-radius:999px;font-size:11.5px;letter-spacing:.04em;
-  background:var(--paper-3);color:var(--ink-soft);white-space:nowrap;
+  padding:4px 10px;border-radius:0;font-size:11px;font-family:var(--mono);letter-spacing:.04em;
+  background:var(--paper-3);color:var(--ink-soft);white-space:nowrap;border:1px solid var(--line);
 }
-.pill.available{background:var(--green-soft);color:var(--green)}
-.pill.pending{background:#F3E9D8;color:#8A622F}
-.pill.handed{background:#E9E4DC;color:#6D6358}
+.pill.available{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.pill.pending{background:#FBF1E8;color:#A2542F;border-color:#E6C2A8}
+.pill.handed{background:#E9EEF2;color:var(--ink-2);border-color:var(--line)}
 .tag{
-  display:inline-block;padding:3px 10px;border-radius:999px;
-  background:rgba(252,249,243,.88);color:var(--ink);
-  font-size:11.5px;letter-spacing:.04em;
+  display:inline-block;padding:4px 10px;border-radius:0;
+  background:rgba(249,251,252,.92);color:var(--ink);border:1px solid var(--line);
+  font-size:11px;font-family:var(--mono);letter-spacing:.04em;
 }
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:64px 0 26px}
-.section-head h2{font-size:26px;line-height:1.35}
+.section-head h2{font-size:28px;line-height:1.35}
 .section-head p{margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)}
 .hairline{height:1px;background:var(--line);border:0;margin:0}
+.sec-id{font-family:var(--mono);font-size:11px;color:var(--redline);letter-spacing:.14em;margin-bottom:12px}
 
 /* Hero */
-.hero{padding:76px 0 56px;max-width:820px}
+.hero{
+  padding:56px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;
+  align-items:start;border-bottom:1px solid var(--line);
+}
 .hero h1{
-  font-size:clamp(34px,5vw,54px);line-height:1.34;letter-spacing:.04em;
-  margin-bottom:22px;
+  font-size:clamp(36px,4.2vw,52px);line-height:1.32;letter-spacing:-.01em;font-weight:700;
+  margin-bottom:24px;
 }
-.hero h1 em{font-style:normal;color:var(--green)}
+.hero h1 em{font-style:normal;color:var(--green);border-bottom:3px solid var(--redline);padding-bottom:2px}
 .hero-lead{
-  font-size:17px;line-height:2;color:var(--ink-soft);max-width:640px;margin:0 0 32px;
+  font-size:15.5px;line-height:2;color:var(--ink-soft);max-width:560px;margin:0 0 32px;
 }
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.trust-line{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.04em}
+.trust-dot{width:7px;height:7px;background:var(--redline);flex:none}
 .stats{
   display:grid;grid-template-columns:repeat(3,1fr);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  margin:56px 0 0;
+  border-top:1px solid var(--line);border-left:1px solid var(--line);
+  margin:36px 0 0;
 }
-.stat{padding:28px 24px 28px 0;position:relative}
-.stat + .stat{padding-left:32px;border-left:1px solid var(--line)}
-.stat-num{font-family:var(--serif);font-size:40px;line-height:1.1;color:var(--green)}
-.stat-label{font-size:13px;color:var(--ink-soft);margin-top:8px;letter-spacing:.06em}
+.stat{padding:18px 20px;position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-2)}
+.stat + .stat{padding-left:20px;border-left:0}
+.stat-num{font-family:var(--mono);font-size:28px;font-weight:600;line-height:1.2;color:var(--green)}
+.stat-label{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:6px;letter-spacing:.06em}
+.stat-idx{font-family:var(--mono);font-size:9px;color:var(--redline);position:absolute;top:14px;right:14px}
+
+/* Blueprint inspection sheet */
+.spec-card{border:1px solid var(--green);background:var(--paper-2);position:relative;padding:20px}
+.spec-card::before{content:'';position:absolute;left:-1px;top:-1px;width:13px;height:13px;border-left:3px solid var(--redline);border-top:3px solid var(--redline);pointer-events:none}
+.spec-card::after{content:'';position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-right:3px solid var(--redline);border-bottom:3px solid var(--redline);pointer-events:none}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--green)}
+.spec-badge{border:1px solid var(--redline);color:var(--redline);padding:3px 8px;font-size:10px;white-space:nowrap}
+.spec-canvas{height:290px;background:var(--paper-3);margin:14px 0;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);overflow:hidden}
+.spec-canvas svg{width:320px;height:240px}
+.spec-dim{position:absolute;top:14px;left:28px;right:28px;height:1px;background:var(--green)}
+.spec-dim::before,.spec-dim::after{content:'';position:absolute;top:-5px;width:1px;height:11px;background:var(--green)}
+.spec-dim::before{left:0}.spec-dim::after{right:0}
+.spec-dim-label{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--paper-3);padding:0 10px;white-space:nowrap;font-family:var(--mono);font-size:9.5px;color:var(--green);letter-spacing:.06em}
+.spec-callout{position:absolute;font-family:var(--mono);font-size:9.5px;color:var(--redline);letter-spacing:.02em}
+.spec-callout.a{top:58px;right:12px}
+.spec-callout.b{bottom:56px;left:12px}
+.spec-dim-foot{position:absolute;bottom:12px;left:24px;right:24px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--ink-3);letter-spacing:.06em}
+.spec-rows{border-top:1px solid var(--line)}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-soft)}
+.spec-row .k{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.06em}
+.spec-row .v{font-family:var(--mono);font-size:11px;color:var(--green)}
+.spec-row .v.ok::before{content:'✓ ';color:var(--redline);font-weight:700}
+.spec-foot{padding-top:10px;font-family:var(--mono);font-size:9.5px;color:var(--ink-3);letter-spacing:.04em;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Flow & philosophy */
+.flow-wrap{padding:64px 0 0;border-bottom:1px solid var(--line)}
+.flow-ruler{height:16px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:20px}
+.flow-ruler span{width:1px;height:6px;background:var(--line)}
+.flow-ruler span.major{height:12px;background:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{border:1px solid var(--line);background:var(--paper-2);padding:22px 22px 24px;position:relative}
+.step-num{font-family:var(--mono);font-size:11px;color:var(--redline);letter-spacing:.08em;margin-bottom:14px}
+.step h3{font-size:19px;margin:0 0 10px}
+.step p{font-size:13px;line-height:1.9;color:var(--ink-soft);margin:0 0 16px}
+.step-checks{border-top:1px dashed var(--line);padding-top:12px;font-family:var(--mono);font-size:10.5px;color:var(--green);line-height:2}
 .philosophy{
-  display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:start;
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;
   padding:56px 0 0;
 }
-.philosophy h2{font-size:24px;margin-bottom:16px}
-.philosophy p{color:var(--ink-soft);margin:0 0 14px}
+.philosophy h2{font-size:30px;margin-bottom:16px}
+.philosophy p{color:var(--ink-soft);margin:0 0 14px;font-size:14px;line-height:2}
 .philosophy .quote{
-  border-left:2px solid var(--green);padding:6px 0 6px 22px;
-  font-family:var(--serif);font-size:19px;line-height:1.9;color:var(--ink);
+  border-left:3px solid var(--redline);padding:6px 0 6px 20px;margin-top:24px;
+  font-size:22px;font-weight:700;line-height:1.6;color:var(--green);
 }
+.quote-tag{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.1em;margin-top:8px}
+.cap-sheet{border:1px solid var(--green);background:var(--paper-2);padding:22px 24px}
+.cap-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--green);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cap-sheet h3{font-size:18px;margin:16px 0 8px}
+.cap-sheet p{font-size:13px;line-height:1.9;color:var(--ink-soft);margin:0 0 16px}
+.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.cap{border:1px solid var(--line-soft);padding:9px 11px;font-family:var(--mono);font-size:11px;color:var(--green);background:var(--paper)}
+.cap.off{color:var(--ink-3);border-style:dashed}
+.cap b{color:var(--redline);margin-right:6px}
 .stage-note{
-  margin-top:40px;padding:22px 26px;border:1px solid var(--line);
-  border-radius:var(--radius);background:var(--paper-2);
+  margin-top:40px;padding:20px 24px;border:1px solid var(--line);border-left:3px solid var(--green);
+  border-radius:0;background:var(--paper-2);
   font-size:13px;color:var(--ink-soft);line-height:1.9;
 }
 .stage-note strong{color:var(--ink);font-weight:600}
@@ -371,13 +443,19 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
 
 /* Footer */
 .site-footer{
-  border-top:1px solid var(--line);padding:32px 28px 40px;
-  text-align:center;font-size:12px;color:var(--ink-soft);line-height:2;
+  background:var(--green);color:#E9F0F7;padding:40px 28px 48px;
+  font-size:12px;line-height:2;
 }
-.site-footer .brand-icon{width:28px;height:28px;display:block;margin-bottom:8px}
-.site-footer .brand-mark{font-size:18px;display:block;margin-bottom:6px}
-.site-footer .install-entry{border:1px solid var(--line);background:var(--paper-2);color:var(--green);font-family:inherit;font-size:12px;padding:6px 14px;border-radius:999px;cursor:pointer;margin-top:10px}
-.site-footer .install-entry:hover{background:var(--paper-3)}
+.footer-inner{max-width:1124px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
+.site-footer .brand-icon{width:28px;height:28px;display:none}
+.site-footer .brand-mark{font-size:20px;font-weight:700;letter-spacing:.12em;margin-bottom:6px;display:block;color:#F9FBFC}
+.footer-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#A9C0DC}
+.footer-meta{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#9BB4D2;margin-top:10px}
+.site-footer .install-entry{
+  border:1px solid #8FB0D6;background:transparent;color:#E9F0F7;font-family:var(--mono);
+  font-size:11px;letter-spacing:.06em;padding:9px 16px;border-radius:0;cursor:pointer;
+}
+.site-footer .install-entry:hover{background:rgba(255,255,255,.1)}
 .install-steps{margin:0;padding-left:20px;font-size:14px;line-height:2;color:var(--ink)}
 .install-steps b{color:var(--green);font-weight:600}
 .install-note{font-size:12px;color:var(--ink-soft);margin-top:16px;line-height:1.9}
@@ -391,30 +469,66 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* Blueprint unification for secondary views */
+.card,.filter-bar,.field select,.field input[type=text],.field textarea,.empty,
+.detail,.detail-art,.detail-block h4,.inspection,.form-card,.form-group input[type=text],
+.form-group textarea,.choice,.upload,.upload-preview,.aside-note,.tabs button,.handoff,
+.handoff-art,.tracking,.photo-feedback,.admin-summary .sum,.admin-card,.node-steps,
+.node-step,.care-box,.care-box textarea,.admin-tag,.modal,.modal-instrument,.pill,.tag{
+  border-radius:0;
+}
+.card{border:1px solid var(--line);background:var(--paper-2);transition:border-color .2s,box-shadow .2s}
+.card:hover{transform:none;border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.card-body h3{font-size:18px}
+.card-meta{font-family:var(--mono);font-size:11px}
+.detail-block h4,.field label,.form-group > label,.admin-card-head .meta{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--green);
+}
+.inspection{background:var(--green-soft);border-left:3px solid var(--redline);color:var(--green-dark)}
+.choice:has(input:checked){background:var(--green-soft);border-color:var(--green)}
+.choice input,.care-checks input{accent-color:var(--green)}
+.tabs button{border-bottom-width:2px}
+.node-step.done{background:var(--green-soft);color:var(--green)}
+.admin-tag{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+.modal-mask{background:rgba(22,37,54,.48)}
+.modal{border:1px solid var(--green);box-shadow:0 24px 60px rgba(22,37,54,.22)}
+.toast{border-left:3px solid var(--redline);border-radius:0}
+
 @media(max-width:900px){
   .grid{grid-template-columns:repeat(2,1fr)}
-  .detail,.form-layout,.philosophy{grid-template-columns:1fr;gap:28px}
+  .hero,.steps,.detail,.form-layout,.philosophy{grid-template-columns:1fr;gap:28px}
   .detail{padding:22px}
 }
 @media(max-width:620px){
-  .header-inner{padding:12px 18px;gap:10px}
+  .header-inner{padding:12px 18px;gap:10px;min-height:0}
   .brand-sub{display:none}
   .nav{order:3;width:100%;justify-content:space-between;gap:2px}
   .nav button{padding:7px 10px;font-size:13px}
+  .tech-strip{padding:6px 18px;font-size:9px}
+  .tech-strip .red{display:none}
   main{padding:0 18px 72px}
-  .hero{padding:48px 0 36px}
-  .stats{grid-template-columns:1fr;margin-top:40px}
-  .stat,.stat + .stat{padding:18px 0;border-left:0}
+  .hero{padding:40px 0 40px;gap:32px}
+  .hero h1{font-size:34px}
+  .hero-lead{font-size:14.5px}
+  .spec-canvas{height:220px}
+  .spec-canvas svg{width:230px;height:180px}
+  .spec-callout{font-size:8.5px}
+  .flow-wrap{padding-top:44px}
+  .stats{grid-template-columns:1fr;margin-top:32px}
+  .stat,.stat + .stat{padding:16px 18px;border-left:0;border-right:0}
   .stat + .stat{border-top:1px solid var(--line)}
-  .stat-num{font-size:32px}
+  .stat-num{font-size:26px}
   .grid{grid-template-columns:1fr;gap:18px}
   .section-head{margin:46px 0 20px;flex-direction:column;align-items:flex-start}
+  .philosophy{padding-top:40px}
+  .cap-grid{grid-template-columns:1fr}
   .form-card{padding:22px}
   .form-row,.choices{grid-template-columns:1fr}
   .handoff{grid-template-columns:1fr}
   .handoff-art{max-width:180px}
   .filter-bar{padding:16px;margin:24px 0 20px}
   .modal{padding:24px 20px}
+  .footer-inner{flex-direction:column;gap:18px}
 }
 </style>
 </head>
@@ -423,45 +537,101 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
 <header class="site-header">
   <div class="header-inner">
     <button class="brand" data-nav="home" aria-label="回到首页">
-      <img class="brand-icon" src="assets/logo-mark.svg" alt="" width="34" height="34">
-      <span class="brand-mark">续声纪</span>
-      <span class="brand-sub">Play On · 乐器交接平台</span>
+      <span class="brand-icon" style="display:flex;align-items:center;justify-content:center;border:1.5px solid var(--green);position:relative">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M4 17V5M18 17V5M4 8H18" stroke="#1D3E70" stroke-width="1.6"/>
+          <circle cx="11" cy="14" r="3.2" stroke="#D94E36" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-mark">续声纪</span>
+        <span class="brand-sub">PLAY ON · INSTRUMENT HANDOFF</span>
+      </span>
     </button>
     <nav class="nav" aria-label="主导航">
       <button data-nav="home" class="active">首页</button>
       <button data-nav="list">乐器</button>
       <button data-nav="publish">交出乐器</button>
       <button data-nav="mine">我的交接</button>
-      <button data-nav="admin">平台工作台</button>
+      <button data-nav="admin">平台工作台<span class="nav-tag">SPEC</span></button>
     </nav>
-    <div class="identity" title="原型阶段用昵称代替身份，无需登录">
-      <label for="nickname">我是</label>
-      <input id="nickname" type="text" maxlength="16" placeholder="填个昵称" autocomplete="off">
-      <button class="qr-entry" id="qr-login-btn" hidden>扫码确认同一人</button>
+    <div class="header-right">
+      <div class="identity" title="原型阶段用昵称代替身份，无需登录">
+        <label for="nickname">ID /</label>
+        <input id="nickname" type="text" maxlength="16" placeholder="填个昵称" autocomplete="off">
+        <button class="qr-entry" id="qr-login-btn" hidden>扫码确认同一人</button>
+      </div>
+      <button class="btn-header" data-nav="publish">交出乐器 →</button>
     </div>
   </div>
 </header>
+<div class="tech-strip">
+  <div class="tech-strip-inner">
+    <span>DOC · XUSJ-WEB-V2 / 乐器交接平台 · 非交易</span>
+    <span class="red">STATUS: 如实记录 · 不标价 / 不交易 / 不排名</span>
+  </div>
+</div>
 
 <main>
   <!-- 首页 -->
   <section id="view-home" class="view active">
     <div class="hero">
-      <div class="eyebrow">为认真做音乐的人</div>
-      <h1>手里的琴，<br>交给<em>热爱音乐的人</em>继续走。</h1>
-      <p class="hero-lead">
-        认真做音乐的人把不再使用的乐器交出来。平台做力所能及的清洁、换弦与调音，
-        再把它交给正在认真做音乐的人。不标价，不交易，不排名——只是同行之间的传承。
-      </p>
-      <div class="hero-actions">
-        <button class="btn" data-nav="list">看看可以接手的乐器</button>
-        <button class="btn btn-ghost" data-nav="publish">我有一件想交出</button>
+      <div class="hero-left">
+        <div class="eyebrow">SPEC 01 / 为认真做音乐的人</div>
+        <h1>手里的琴，<br>交给<em>热爱音乐的人</em>继续走。</h1>
+        <p class="hero-lead">
+          认真做音乐的人把不再使用的乐器交出来。平台做力所能及的清洁、换弦与调音，
+          再把它交给正在认真做音乐的人。不标价，不交易，不排名——只是同行之间的传承。
+        </p>
+        <div class="hero-actions">
+          <button class="btn" data-nav="list">看看可以接手的乐器 →</button>
+          <button class="btn btn-ghost" data-nav="publish">我有一件想交出</button>
+        </div>
+        <div class="trust-line"><span class="trust-dot"></span><span>每件乐器附原主人故事、瑕疵记录与当前检验结论</span></div>
+        <div class="stats" aria-label="平台数据">
+          <div class="stat"><span class="stat-idx">01</span><div class="stat-num" id="stat-handed">0</div><div class="stat-label">已交接乐器</div></div>
+          <div class="stat"><span class="stat-idx">02</span><div class="stat-num" id="stat-owners">0</div><div class="stat-label">放手的人</div></div>
+          <div class="stat"><span class="stat-idx">03</span><div class="stat-num" id="stat-photos">0</div><div class="stat-label">回传照片</div></div>
+        </div>
       </div>
-    </div>
 
-    <div class="stats" aria-label="平台数据">
-      <div class="stat"><div class="stat-num" id="stat-handed">0</div><div class="stat-label">已交接乐器</div></div>
-      <div class="stat"><div class="stat-num" id="stat-owners">0</div><div class="stat-label">放手的人</div></div>
-      <div class="stat"><div class="stat-num" id="stat-photos">0</div><div class="stat-label">回传照片</div></div>
+      <div class="spec-card">
+        <div class="spec-head"><span>INSPECTION SHEET / 乐器状态卡</span><span class="spec-badge">NO. 001 · 已检验</span></div>
+        <div class="spec-canvas">
+          <div class="spec-dim"><span class="spec-dim-label">雅马哈 F310 · 民谣吉他 / 杭州</span></div>
+          <div class="spec-callout a">↖ 侧板浅划痕 · 已记录</div>
+          <div class="spec-callout b">↗ 原弦已旧 → 已换新弦</div>
+          <svg viewBox="0 0 340 250" fill="none" aria-hidden="true">
+            <g stroke="#1D3E70" stroke-width="1.6">
+              <path d="M170 24V108"/>
+              <path d="M158 28H182M161 36H179M161 44H179" stroke-width="1.2"/>
+              <path d="M170 108 L159 124 L181 124 Z" fill="#E5EDF3"/>
+              <path d="M170 122 C145 122 141 138 146 154 C149 164 157 167 157 172 C157 178 130 184 128 207 C126 228 147 238 170 238 C193 238 214 228 212 207 C210 184 183 178 183 172 C183 167 191 164 194 154 C199 138 195 122 170 122 Z" fill="#F9FBFC"/>
+              <circle cx="170" cy="193" r="16"/>
+              <rect x="157" y="213" width="26" height="5" fill="#1D3E70" stroke="none"/>
+              <path d="M170 108V213" stroke-width="0.9"/>
+              <path d="M164 126V174M176 126V174" stroke="#9BB4D2" stroke-width="0.8" stroke-dasharray="2 3"/>
+            </g>
+            <g stroke="#9BB4D2" stroke-width="0.9" stroke-dasharray="4 4">
+              <line x1="60" y1="190" x2="280" y2="190"/>
+              <line x1="170" y1="14" x2="170" y2="244"/>
+              <line x1="126" y1="190" x2="126" y2="242"/>
+              <line x1="214" y1="190" x2="214" y2="242"/>
+            </g>
+            <g fill="#D94E36"><circle cx="206" cy="196" r="3.5"/><circle cx="152" cy="155" r="3.5"/></g>
+            <text x="60" y="238" fill="#788B9C" font-family="monospace" font-size="8">A · 面板磕碰</text>
+            <text x="222" y="238" fill="#788B9C" font-family="monospace" font-size="8">B · 侧板划痕</text>
+          </svg>
+          <div class="spec-dim-foot"><span>SCALE 1:4</span><span>UNIT / MM</span><span>REV 2026.12</span></div>
+        </div>
+        <div class="spec-rows">
+          <div class="spec-row"><span class="k">CLEAN / 清洁</span><span class="v ok">已完成</span></div>
+          <div class="spec-row"><span class="k">STRINGS / 换弦</span><span class="v ok">已换新弦</span></div>
+          <div class="spec-row"><span class="k">TUNING / 调音</span><span class="v ok">可正常演奏</span></div>
+          <div class="spec-row"><span class="k">FLAWS / 瑕疵</span><span class="v">2 处 · 如实标注</span></div>
+        </div>
+        <div class="spec-foot"><span>ORIGIN / 许临 · 大学天台弹了三年</span><span>→ 交给下一个人</span></div>
+      </div>
     </div>
 
     <div class="section-head">
@@ -473,18 +643,55 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
     </div>
     <div class="grid" id="home-preview"></div>
 
+    <div class="flow-wrap">
+      <div class="sec-id">[ 02 ] · HOW IT WORKS / 交接流程</div>
+      <h2 style="font-size:30px;margin-bottom:8px">一次交接，三个可核对的节点</h2>
+      <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 30px">每一步都留下记录，放手的人始终保留最终选择权。</p>
+      <div class="flow-ruler"><span></span><span class="major"></span><span></span><span></span><span class="major"></span><span></span><span></span><span class="major"></span><span></span><span></span><span class="major"></span><span></span><span></span><span class="major"></span><span></span><span></span><span class="major"></span><span></span><span></span><span class="major"></span><span></span><span></span><span class="major"></span><span></span></div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">STEP 01 / 放手的人</div>
+          <h3>写下故事与瑕疵</h3>
+          <p>交出不再使用的乐器，如实写明它的来历、使用痕迹与当前状态。读一读申请者的「为什么想要它」和「自己在做什么音乐」，再决定交给谁。</p>
+          <div class="step-checks">✓ 原主人故事<br>✓ 瑕疵如实说明<br>✓ 保留最终选择权</div>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 02 / 平台工作台</div>
+          <h3>清洁、换弦、调音</h3>
+          <p>平台承担力所能及的基础维护，并把每一项处理结论写进乐器状态卡。修不了就如实说明，不假装能用；不做超出能力的承诺。</p>
+          <div class="step-checks">✓ 检验结论入库<br>✓ 阶段一维护记录<br>✓ 寄出凭证留档</div>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 03 / 接手的人</div>
+          <h3>让它继续被认真使用</h3>
+          <p>以文字申请接手，说明它会用在哪里、自己在做什么音乐。签收之后，是否回传一张它继续发声的照片，完全自愿。</p>
+          <div class="step-checks">✓ 申请理由与音乐自述<br>✓ 快递单号作为交接凭证<br>✓ 照片回传自愿</div>
+        </div>
+      </div>
+    </div>
+
     <div class="philosophy">
       <div>
-        <div class="eyebrow">平台理念</div>
+        <div class="sec-id">[ 03 ] · PRINCIPLE / 平台理念</div>
         <h2>不是施舍，是续声</h2>
         <p>这里不是单向给予，而是同行之间的传承。放手的人只是走到了下一段路；接手的人，接过的是一件被认真使用过、也认真修整过的乐器。</p>
         <p>放手的人保留最终选择权：读一读「为什么想要它」和「自己在做什么音乐」，再决定把它交给谁。</p>
+        <div class="quote">「它跟你继续走吧。」<div class="quote-tag">HANDOFF NOTE / 交接留言</div></div>
       </div>
-      <div>
-        <div class="quote">「它跟你继续走吧。」</div>
-        <div class="stage-note">
-          <strong>当前维修能力 · 阶段一</strong><br>
-          一张桌子，自己动手。只接收基础状态尚可的乐器，对外只承诺<strong>清洁、换弦、调音</strong>；修不了就如实说明，不假装能用。零件更换、电路检修与技师协作，随能力再逐步加入。
+      <div class="cap-sheet">
+        <div class="cap-head"><span>CAPABILITY SPEC / 当前维修能力</span><span>阶段一</span></div>
+        <h3>一张桌子，自己动手。</h3>
+        <p>只接收基础状态尚可的乐器，对外只承诺以下三项。超出能力的项目会明确标出，不做模糊表述。</p>
+        <div class="cap-grid">
+          <div class="cap"><b>[✓]</b> 清洁</div>
+          <div class="cap"><b>[✓]</b> 换弦</div>
+          <div class="cap"><b>[✓]</b> 调音</div>
+          <div class="cap off"><b>[—]</b> 零件更换</div>
+          <div class="cap off"><b>[—]</b> 电路检修</div>
+          <div class="cap off"><b>[—]</b> 技师协作</div>
+        </div>
+        <div class="stage-note" style="margin-top:0;font-size:12px">
+          NOTE · 零件更换、电路检修与技师协作，随能力再逐步加入。修不了就如实说明，不假装能用。
         </div>
       </div>
     </div>
@@ -618,11 +825,14 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 96px}
 </main>
 
 <footer class="site-footer">
-  <img class="brand-icon" src="assets/logo-mark.svg" alt="" width="28" height="28">
-  <span class="brand-mark">续声纪 Play On</span>
-  认真做音乐的人之间，把琴递下去。<br>
-  数据仅保存在本机浏览器 · 可离线打开 · 无标价、无交易、无排行榜<br>
-  <button class="install-entry" id="install-entry" type="button">装到手机主屏幕</button>
+  <div class="footer-inner">
+    <div>
+      <span class="brand-mark">续声纪 · PLAY ON</span>
+      <div class="footer-tag">乐器交接平台 / 认真做音乐的人之间</div>
+      <div class="footer-meta">DOC XUSJ-WEB-V2 · 数据仅存本机浏览器 · 可离线打开 · 不标价 / 不交易 / 不排名</div>
+    </div>
+    <button class="install-entry" id="install-entry" type="button">装到手机主屏幕 ↗</button>
+  </div>
 </footer>
 
 <!-- 安装到主屏幕引导 -->

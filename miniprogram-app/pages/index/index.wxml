@@ -1,29 +1,74 @@
 <view class="page-wrap">
-  <view class="eyebrow">续声纪 Play On · 为认真做音乐的人</view>
+  <view class="tech-strip">
+    <text>DOC · XUSJ-MP-V2 / 乐器交接 · 非交易</text>
+    <text class="red">不标价 / 不交易 / 不排名</text>
+  </view>
+
+  <view class="eyebrow">SPEC 01 / 为认真做音乐的人</view>
   <view class="h1 serif"><view>手里的琴，</view><view>交给<text class="accent">热爱音乐的人</text>继续走。</view></view>
   <view class="lead muted">认真做音乐的人把不再使用的乐器交出来。平台做力所能及的清洁、换弦与调音，再把它交给正在认真做音乐的人。不标价，不交易，不排名——只是同行之间的传承。</view>
 
   <view class="row actions">
-    <button class="btn" bindtap="goList">看看可以接手的乐器</button>
+    <button class="btn" bindtap="goList">看看可以接手的乐器 →</button>
     <button class="btn btn-ghost" bindtap="goPublish">我有一件想交出</button>
   </view>
+  <view class="trust-line"><text class="trust-dot"></text><text>每件乐器附原主人故事、瑕疵记录与当前检验结论</text></view>
 
   <view class="stats">
-    <view class="stat"><view class="stat-num serif">{{stats.hand}}</view><view class="stat-label">已交接乐器</view></view>
-    <view class="stat"><view class="stat-num serif">{{stats.owners}}</view><view class="stat-label">放手的人</view></view>
-    <view class="stat"><view class="stat-num serif">{{stats.photos}}</view><view class="stat-label">回传照片</view></view>
+    <view class="stat"><text class="stat-idx">01</text><view class="stat-num">{{stats.hand}}</view><view class="stat-label">已交接乐器</view></view>
+    <view class="stat"><text class="stat-idx">02</text><view class="stat-num">{{stats.owners}}</view><view class="stat-label">放手的人</view></view>
+    <view class="stat"><text class="stat-idx">03</text><view class="stat-num">{{stats.photos}}</view><view class="stat-label">回传照片</view></view>
+  </view>
+
+  <view class="flow-wrap">
+    <view class="sec-id">[ 02 ] · HOW IT WORKS / 交接流程</view>
+    <view class="h2">一次交接，三个可核对的节点</view>
+    <view class="flow-desc">每一步都留下记录，放手的人始终保留最终选择权。</view>
+    <view class="flow-ruler"></view>
+    <view class="steps">
+      <view class="step">
+        <view class="step-num">STEP 01 / 放手的人</view>
+        <view class="step-title">写下故事与瑕疵</view>
+        <view class="step-desc">交出不再使用的乐器，如实写明它的来历、使用痕迹与当前状态。读一读申请者的理由，再决定交给谁。</view>
+        <view class="step-checks"><view>✓ 原主人故事</view><view>✓ 瑕疵如实说明</view><view>✓ 保留最终选择权</view></view>
+      </view>
+      <view class="step">
+        <view class="step-num">STEP 02 / 平台检验</view>
+        <view class="step-title">清洁、换弦、调音</view>
+        <view class="step-desc">把每一项处理结论写进乐器状态卡。修不了就如实说明，不假装能用；不做超出能力的承诺。</view>
+        <view class="step-checks"><view>✓ 检验结论入库</view><view>✓ 阶段一维护记录</view><view>✓ 寄出凭证留档</view></view>
+      </view>
+      <view class="step">
+        <view class="step-num">STEP 03 / 接手的人</view>
+        <view class="step-title">让它继续被认真使用</view>
+        <view class="step-desc">以文字申请接手，说明它会用在哪里、自己在做什么音乐。签收之后，回传照片完全自愿。</view>
+        <view class="step-checks"><view>✓ 申请理由与音乐自述</view><view>✓ 快递单号作为交接凭证</view><view>✓ 照片回传自愿</view></view>
+      </view>
+    </view>
   </view>
 
   <view class="section-title">
+    <view class="sec-id">[ 03 ] · PRINCIPLE / 平台理念</view>
     <view class="h2 serif">不是施舍，是续声</view>
     <view class="quote serif">「它跟你继续走吧。」</view>
+    <view class="quote-tag">HANDOFF NOTE / 交接留言</view>
     <view class="muted para">这里不是单向给予，而是同行之间的传承。放手的人只是走到了下一段路；接手的人，接过的是一件被认真使用过、也认真修整过的乐器。</view>
     <view class="muted para">放手的人保留最终选择权：读一读「为什么想要它」和「自己在做什么音乐」，再决定把它交给谁。</view>
   </view>
 
-  <view class="note">
-    <view><text class="strong">当前维修能力 · 阶段一</text></view>
-    <view>一张桌子，自己动手。只接收基础状态尚可的乐器，对外只承诺清洁、换弦、调音；修不了就如实说明，不假装能用。</view>
+  <view class="cap-sheet">
+    <view class="cap-head"><text>CAPABILITY SPEC / 当前维修能力</text><text>阶段一</text></view>
+    <view class="cap-title">一张桌子，自己动手。</view>
+    <view class="cap-desc">只接收基础状态尚可的乐器，对外只承诺以下三项。超出能力的项目会明确标出，不做模糊表述。</view>
+    <view class="cap-grid">
+      <view class="cap"><text class="cap-mark">[✓]</text>清洁</view>
+      <view class="cap"><text class="cap-mark">[✓]</text>换弦</view>
+      <view class="cap"><text class="cap-mark">[✓]</text>调音</view>
+      <view class="cap off"><text class="cap-mark">[—]</text>零件更换</view>
+      <view class="cap off"><text class="cap-mark">[—]</text>电路检修</view>
+      <view class="cap off"><text class="cap-mark">[—]</text>技师协作</view>
+    </view>
+    <view class="cap-foot">NOTE · 零件更换、电路检修与技师协作，随能力再逐步加入。修不了就如实说明，不假装能用。</view>
   </view>
 
   <view class="note identity-note">

@@ -9,45 +9,45 @@
 .nick-input {
   width: 220rpx;
   text-align: center;
-  border-bottom: 1rpx dashed #E3DACB;
+  border-bottom: 1rpx dashed #C9D8E3;
   font-size: 27rpx;
 }
 .tabs {
   display: flex;
-  border-bottom: 1rpx solid #E3DACB;
+  border-bottom: 1rpx solid #C9D8E3;
   margin-bottom: 28rpx;
 }
 .tab {
   flex: 1;
   text-align: center;
   padding: 20rpx 0;
-  color: #7C7062;
+  color: #465A6E;
   border-bottom: 4rpx solid transparent;
   margin-bottom: -1rpx;
 }
-.tab.active { color: #2F4B3F; border-bottom-color: #2F4B3F; font-weight: 600; }
+.tab.active { color: #1D3E70; border-bottom-color: #1D3E70; font-weight: 600; }
 .handoff { display: flex; padding: 24rpx; }
 .art {
   width: 180rpx;
   height: 160rpx;
-  border-radius: 14rpx;
+  border-radius: 0;
   flex-shrink: 0;
 }
-.art-img { width: 100%; height: 100%; border-radius: 14rpx; }
-.art-glyph { font-size: 64rpx; color: rgba(74, 56, 43, 0.32); }
+.art-img { width: 100%; height: 100%; border-radius: 0; }
+.art-glyph { font-size: 64rpx; color: rgba(29, 62, 112, 0.28); }
 .body { flex: 1; margin-left: 24rpx; min-width: 0; }
 .head { margin-bottom: 4rpx; }
 .name { font-size: 32rpx; font-weight: 600; }
 .stage { font-size: 23rpx; }
 .hairline { margin: 14rpx 0; }
-.meta { font-size: 24rpx; color: #7C7062; margin-bottom: 6rpx; }
-.strong { color: #4A382B; }
+.meta { font-size: 24rpx; color: #465A6E; margin-bottom: 6rpx; }
+.strong { color: #162536; }
 .apply { font-size: 23rpx; margin-top: 10rpx; }
 .btns { margin-top: 14rpx; }
 .btn-text {
   background: none;
   border: none;
-  color: #2F4B3F;
+  color: #1D3E70;
   font-size: 24rpx;
   padding: 8rpx 0;
   margin: 0;
@@ -59,10 +59,10 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12rpx;
-  background: #E8EFE9;
-  border-radius: 14rpx;
+  background: #E6EEF7;
+  border-radius: 0;
   padding: 16rpx;
   margin-top: 16rpx;
   font-size: 23rpx;
 }
-.photo-img { width: 120rpx; height: 90rpx; border-radius: 10rpx; }
+.photo-img { width: 120rpx; height: 90rpx; border-radius: 0; }

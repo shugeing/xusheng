@@ -10,15 +10,15 @@
   ],
   "window": {
     "navigationBarTitleText": "续声纪 Play On",
-    "navigationBarBackgroundColor": "#F6F2E9",
-    "navigationBarTextStyle": "black",
-    "backgroundColor": "#F6F2E9",
+    "navigationBarBackgroundColor": "#1D3E70",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F1F5F8",
     "backgroundTextStyle": "light"
   },
   "tabBar": {
-    "color": "#7C7062",
-    "selectedColor": "#2F4B3F",
-    "backgroundColor": "#FCF9F3",
+    "color": "#788B9C",
+    "selectedColor": "#1D3E70",
+    "backgroundColor": "#F9FBFC",
     "borderStyle": "white",
     "list": [
       { "pagePath": "pages/index/index", "text": "首页" },

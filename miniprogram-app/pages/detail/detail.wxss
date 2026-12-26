@@ -10,14 +10,14 @@
   font-size: 23rpx;
   font-weight: 600;
   letter-spacing: 2rpx;
-  color: #2F4B3F;
+  color: #1D3E70;
   margin-bottom: 10rpx;
 }
 .story { font-size: 30rpx; line-height: 2; }
 .inspection {
-  background: #E8EFE9;
-  color: #243A31;
-  border-radius: 16rpx;
+  background: #E6EEF7;
+  color: #152E55;
+  border-radius: 0;
   padding: 20rpx 24rpx;
   font-size: 26rpx;
 }

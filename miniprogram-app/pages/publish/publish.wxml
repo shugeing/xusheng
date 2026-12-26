@@ -29,7 +29,7 @@
     <text class="field-label">寄往平台的方式</text>
     <radio-group bindchange="onShippingChange" class="choices">
       <label class="choice" wx:for="{{shippings}}" wx:key="*this">
-        <radio value="{{item}}" checked="{{item === shipping}}" color="#2F4B3F"></radio>
+        <radio value="{{item}}" checked="{{item === shipping}}" color="#1D3E70"></radio>
         <text>{{item}}</text>
       </label>
     </radio-group>

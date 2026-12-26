@@ -1,32 +1,32 @@
 .desc { margin: 12rpx 0 32rpx; }
-.picker-val { color: #2F4B3F; }
+.picker-val { color: #1D3E70; }
 .choices { display: flex; flex-direction: column; gap: 14rpx; }
 .choice {
   display: flex;
   align-items: center;
   padding: 18rpx 22rpx;
-  background: #F6F2E9;
-  border: 1rpx solid #E3DACB;
-  border-radius: 16rpx;
+  background: #F1F5F8;
+  border: 1rpx solid #C9D8E3;
+  border-radius: 0;
   font-size: 27rpx;
 }
 .upload {
   padding: 20rpx;
-  background: #F6F2E9;
-  border: 1rpx dashed #D9CDBA;
-  border-radius: 16rpx;
+  background: #F1F5F8;
+  border: 1rpx dashed #C9D8E3;
+  border-radius: 0;
 }
 .upload-img, .upload-placeholder {
   width: 140rpx;
   height: 108rpx;
-  border-radius: 12rpx;
-  background: #E8E1D3;
+  border-radius: 0;
+  background: #E5EDF3;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #7C7062;
+  color: #465A6E;
   font-size: 44rpx;
 }
 .submit { width: 100%; margin-top: 8rpx; }
 .note { margin-top: 36rpx; }
-.strong { color: #4A382B; font-weight: 600; }
+.strong { color: #162536; font-weight: 600; }
