@@ -110,7 +110,7 @@ function seed () {
       flaws: '琴颈背面有轻微摩擦痕，面板无裂纹；已换新弦。',
       inspection: '已清洁、换弦、调音，可正常演奏。',
       shipping: '包邮到平台', image: '', status: 'pending', stage: '等待放手的人确认',
-      owner: '温叙', applicant: '阿青',
+      owner: '温叙', applicant: '树歌',
       applyWhy: '我一直在练古典指法，手里这把琴弦距偏高，很想认真接住一把适合练基础练习曲的琴，也会好好保养它。',
       applyMusic: '目前跟老师学古典吉他，每天练一小时卡尔卡西，周末和两位朋友做小型室内合奏。',
       contact: 'qing@example.com',
@@ -123,7 +123,7 @@ function seed () {
       flaws: '背侧板有一处小磕碰，不影响音色与演奏。',
       inspection: '已清洁、换弦、调音，可正常演奏。',
       shipping: '包邮到平台', image: '', status: 'handed', stage: '已签收',
-      owner: '江屿', applicant: '阿青',
+      owner: '江屿', applicant: '树歌',
       applyWhy: '经常出差，想要一把能随身带的小琴，在酒店房间里安静练一会儿。',
       applyMusic: '写民谣，也在做几首和朋友的合唱编曲，需要一把随时能拿起来的琴。',
       contact: 'qing@example.com',
@@ -153,9 +153,9 @@ function saveItems (items) {
 
 function getNick () {
   try {
-    return wx.getStorageSync(KEY_NICK) || '阿青'
+    return wx.getStorageSync(KEY_NICK) || '树歌'
   } catch (e) {
-    return '阿青'
+    return '树歌'
   }
 }
 
