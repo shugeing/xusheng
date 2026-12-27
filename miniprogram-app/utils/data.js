@@ -10,12 +10,12 @@ var SHIPPING_DESC = {
 }
 var STATUS_TEXT = { available: '可申请', pending: '申请中', handed: '已交接' }
 var PALETTES = [
-  ['#E5EDF3', '#C9D8E3'],
-  ['#E6EEF7', '#B8CDE4'],
-  ['#EDF1F5', '#C5D6E6'],
-  ['#E3EBF2', '#C2D3E2'],
-  ['#E8EFF5', '#C8D9E8'],
-  ['#E5EDF3', '#BFD2E3']
+  ['#EDF2FD', '#DBE5FA'],
+  ['#F2F2F2', '#E6E6E6'],
+  ['#EDF2FD', '#D5E1F8'],
+  ['#F5F7FB', '#E3E9F4'],
+  ['#EDF2FD', '#DDE7FA'],
+  ['#F2F2F2', '#E9E9E9']
 ]
 var GLYPHS = { '吉他': '吉', '尤克里里': '尤', '小提琴': '琴', '长笛': '笛', '口琴': '口', '键盘': '键' }
 

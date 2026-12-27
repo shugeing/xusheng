@@ -10,16 +10,16 @@
   ],
   "window": {
     "navigationBarTitleText": "续声纪 Play On",
-    "navigationBarBackgroundColor": "#1D3E70",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#F1F5F8",
-    "backgroundTextStyle": "light"
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFFFFF",
+    "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#788B9C",
-    "selectedColor": "#1D3E70",
-    "backgroundColor": "#F9FBFC",
-    "borderStyle": "white",
+    "color": "#6B6B6B",
+    "selectedColor": "#2F5BD0",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
     "list": [
       { "pagePath": "pages/index/index", "text": "首页" },
       { "pagePath": "pages/list/list", "text": "乐器" },
