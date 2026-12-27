@@ -1,5 +1,5 @@
 // 续声纪 Play On · 离线缓存（仅缓存同源静态资源，不缓存任何用户数据）
-var CACHE = 'xusheng-pwa-v1';
+var CACHE = 'xusheng-pwa-v2';
 var ASSETS = [
   './',
   './index.html',
@@ -12,8 +12,13 @@ var ASSETS = [
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
-    caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); })
-      .then(function () { return self.skipWaiting(); })
+    caches.open(CACHE).then(function (c) {
+      return Promise.all(ASSETS.map(function (path) {
+        return fetch(new Request(path, { cache: 'reload' })).then(function (res) {
+          if (res && res.status === 200) return c.put(path, res.clone());
+        }).catch(function () {});
+      }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
@@ -26,10 +31,32 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+// 页面导航始终优先取网络最新版，离线时回退缓存；静态资源走缓存优先
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+
+  var isDocument = e.request.mode === 'navigate' ||
+    (e.request.headers.get('accept') || '').indexOf('text/html') !== -1;
+
+  if (isDocument) {
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        if (res && res.status === 200) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match('./index.html').then(function (hit) {
+          return hit || caches.match('./');
+        });
+      })
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(e.request).then(function (hit) {
       if (hit) return hit;

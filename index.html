@@ -1634,7 +1634,16 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
 
   if('serviceWorker' in navigator &&
      (location.protocol === 'https:' || location.hostname === 'localhost')){
-    navigator.serviceWorker.register('./sw.js').catch(function(){});
+    navigator.serviceWorker.register('./sw.js').then(function(reg){
+      reg.update();
+      var hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', function(){
+        if(hadController && !sessionStorage.getItem('xusheng_sw_reloaded')){
+          sessionStorage.setItem('xusheng_sw_reloaded', '1');
+          location.reload();
+        }
+      });
+    }).catch(function(){});
   }
 })();
 </script>
