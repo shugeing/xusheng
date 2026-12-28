@@ -1,0 +1,7 @@
+.target {
+  background: #EDF2FD;
+  border-radius: 10rpx;
+  padding: 18rpx 22rpx;
+  margin: 24rpx 0 32rpx;
+}
+.submit { width: 100%; margin-top: 12rpx; }

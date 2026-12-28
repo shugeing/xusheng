@@ -27,7 +27,7 @@ Page({
       if (isGiven ? (it.owner !== nick) : (it.applicant !== nick)) continue
       var stageText = it.status === 'handed'
         ? '已签收 · 交接完成'
-        : (it.status === 'pending' ? (it.stage || '已选定心愿 · 待平台寄出') : '等待从心愿墙选一位')
+        : (it.status === 'pending' ? (it.stage || '已选定心愿 · 待平台寄出') : '等待从收到的心愿中选一位')
       var trackingLabel = isGiven ? '寄往平台单号' : '平台寄出单号'
       var trackingNo = isGiven ? it.inboundTracking : it.outboundTracking
       var action = ''

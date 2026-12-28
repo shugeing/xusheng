@@ -26,8 +26,8 @@ Page({
         artStyle: it.image ? '' : data.artStyle(it.type, it.id),
         glyph: data.artGlyph(it.type),
         accessNote: it.owner === nick
-          ? '这件琴不公开陈列；可在「我的交接」从心愿墙选一位赠予。'
-          : '放手的人从心愿墙选中了你，平台已把明细如实告知。'
+          ? '这件琴不公开陈列；可在「我的交接」从收到的心愿中选一位赠予。'
+          : '放手的人从收到的心愿里选中了你，平台已把明细如实告知。'
       }
     })
   }

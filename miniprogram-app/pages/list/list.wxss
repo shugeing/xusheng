@@ -16,7 +16,7 @@
   padding: 26rpx 28rpx;
   margin-bottom: 20rpx;
 }
-.wish-card.mine { border-left: 6rpx solid #2F5BD0; }
+.wish-card.chosen { border-left: 6rpx solid #2F5BD0; }
 .wish-card .head { margin-bottom: 16rpx; }
 .author { font-size: 30rpx; font-weight: 700; color: #171717; }
 .tag.mine { margin-left: 10rpx; color: #2F5BD0; border-color: #2F5BD0; }

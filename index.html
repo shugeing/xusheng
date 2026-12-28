@@ -337,6 +337,24 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
 .wish-option .btn{flex:none}
 @media(max-width:900px){.wish-grid{grid-template-columns:1fr}}
 
+/* 讨论区 */
+.board-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 22px;border-bottom:1px solid var(--line)}
+.board-tabs button{border:0;background:none;padding:11px 16px;font-size:13.5px;color:var(--ink-3);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.board-tabs button.active{color:var(--green);border-bottom-color:var(--green);font-weight:600}
+.post-list{display:flex;flex-direction:column;gap:16px}
+.post-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2);padding:22px 24px}
+.post-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.post-board{font:10.5px var(--mono);color:var(--green);background:var(--green-soft);border-radius:4px;padding:3px 9px}
+.post-meta{font:11px var(--mono);color:var(--ink-3)}
+.post-card h3{margin:0 0 10px;font-size:19px;line-height:1.45;letter-spacing:-.01em}
+.post-body{margin:0;color:var(--ink-2);font-size:14px;line-height:1.9;white-space:pre-wrap}
+.post-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.post-replies{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.post-reply{font-size:13px;color:var(--ink-2);line-height:1.8}
+.post-reply strong{color:var(--ink);font-weight:600;margin-right:8px}
+.post-reply time{font:10.5px var(--mono);color:var(--ink-3);margin-left:8px}
+.forum-note{margin-top:18px;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:var(--radius);background:var(--paper-2);font-size:12.5px;color:var(--ink-3);line-height:1.85}
+
 /* Modal */
 .modal-mask{position:fixed;inset:0;z-index:60;background:rgba(23,23,23,.45);display:none;align-items:center;justify-content:center;padding:20px}
 .modal-mask.open{display:flex}
@@ -425,7 +443,8 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     </button>
     <nav class="nav" aria-label="主导航">
       <button data-nav="home" class="active">首页</button>
-      <button data-nav="wishes">心愿墙</button>
+      <button data-nav="wishes">我的心愿单</button>
+      <button data-nav="forum">讨论区</button>
       <button data-nav="publish">交出乐器</button>
       <button data-nav="mine">我的交接</button>
       <button data-nav="admin">平台工作台<span class="nav-tag">SPEC</span></button>
@@ -506,7 +525,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
       <div class="block-copy">
         <div class="block-index">01 <span>放手的人</span></div>
         <h2>把琴的故事，<br><em>如实写下来。</em></h2>
-        <p class="block-desc">交出不再使用的乐器，写明它的来历、使用痕迹与当前状态。乐器不公开展示；等心愿墙上的来信攒够，由你读过后决定赠予哪一位。</p>
+        <p class="block-desc">交出不再使用的乐器，写明它的来历、使用痕迹与当前状态。乐器不公开展示；等收到的心愿攒够，由你读过后决定赠予哪一位。</p>
         <ul class="check-list"><li>明细不公开</li><li>瑕疵如实记录</li><li>保留最终选择权</li></ul>
         <button class="btn-text" data-nav="publish">交出一件乐器 →</button>
       </div>
@@ -555,7 +574,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
         <h2>不挑琴，<br><em>只把心愿留下来。</em></h2>
         <p class="block-desc">写下你在做什么音乐、为什么想接住一件乐器、会怎么照顾它。被选中之后，平台才把那件琴的来历与瑕疵如实告诉你；签收后的照片回传完全自愿。</p>
         <ul class="check-list"><li>音乐自述与心愿</li><li>由放手的人选人</li><li>照片回传自愿</li></ul>
-        <button class="btn-text" data-nav="wishes">去心愿墙留言 →</button>
+        <button class="btn-text" data-nav="wishes">查看我的心愿单 →</button>
       </div>
       <div class="block-art">
         <div class="mini-stage">
@@ -571,20 +590,20 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
       </div>
     </div>
 
-    <!-- 心愿墙预览 -->
+    <!-- 讨论区预览 -->
     <div class="software">
       <div class="section-head-grid">
-        <h2>心愿墙</h2>
-        <p class="section-lede">平台收到的琴不公开陈列。这里留下的，是正在认真做音乐的人想接住一件乐器的理由；由放手的人读过后决定赠予谁。</p>
+        <h2>讨论区</h2>
+        <p class="section-lede">心愿只寄给放手的人和平台，不公开展示；这里留给大家聊音乐、保养、交接故事与平台理念。不公开待赠乐器明细，也不公布选人结果。</p>
       </div>
-      <div class="wish-strip" id="home-wish-strip"></div>
-      <table class="wish-table" aria-label="心愿留言预览">
+      <div class="wish-strip" id="home-forum-strip"></div>
+      <table class="wish-table" aria-label="讨论区最新话题">
         <thead>
-          <tr><th>留言的人</th><th class="col-want">希望接住</th><th>正在做的音乐 / 心愿</th><th class="col-status">状态</th></tr>
+          <tr><th>版块</th><th class="col-want">话题</th><th>发起人 / 时间</th><th class="col-status">回复</th></tr>
         </thead>
         <tbody id="home-preview"></tbody>
       </table>
-      <div class="table-foot"><button class="btn-text" data-nav="wishes">去心愿墙留言 →</button></div>
+      <div class="table-foot"><button class="btn-text" data-nav="forum">去讨论区看看 →</button></div>
     </div>
 
     <!-- Resources -->
@@ -622,19 +641,35 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     </div>
   </section>
 
-  <!-- 心愿墙 -->
+  <!-- 我的心愿单（私密） -->
   <section id="view-wishes" class="view">
     <div class="section-head" style="margin-top:48px">
       <div>
-        <div class="eyebrow">接手的人 · 心愿留言</div>
-        <h2>心愿墙</h2>
-        <p>乐器不公开陈列，也不接受按件挑选。把你想接住什么、正在做什么音乐、会怎么照顾它留在这里；由放手的人读过后决定赠予哪一位。</p>
+        <div class="eyebrow">接手的人 · 私密心愿单</div>
+        <h2>我的心愿单</h2>
+        <p>这里只显示你以「<span id="wish-view-nick">树歌</span>」留下的心愿。心愿列表不公开展示，只有放手的人与平台能读到全部来信，并由放手的人决定赠予哪一位。</p>
       </div>
       <button class="btn btn-sm" id="open-wish">写下我的心愿</button>
     </div>
 
     <div class="wish-strip" id="wish-strip"></div>
     <div class="wish-grid" id="wish-grid"></div>
+  </section>
+
+  <!-- 讨论区（公开） -->
+  <section id="view-forum" class="view">
+    <div class="section-head" style="margin-top:48px">
+      <div>
+        <div class="eyebrow">公开讨论 · 音乐与交接</div>
+        <h2>讨论区</h2>
+        <p>聊音乐、聊保养、聊一件琴继续发声的故事。这里不公开待赠乐器明细，不转述任何人的心愿，也不公布谁被选中或落选。</p>
+      </div>
+      <button class="btn btn-sm" id="open-post">发起话题</button>
+    </div>
+
+    <div class="board-tabs" id="board-tabs"></div>
+    <div class="post-list" id="post-list"></div>
+    <div class="forum-note">原型阶段讨论区数据同样只保存在本机浏览器，用来演示版块、发帖与回帖结构；接上后端之后才会成为真正跨设备的公开讨论区。</div>
   </section>
 
   <!-- 交接详情（仅对已选定的人与原主人可见） -->
@@ -686,7 +721,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
         <ul>
           <li>平台当前只承诺<strong>清洁、换弦、调音</strong>，并附上检验结论。</li>
           <li>乐器不标价、不交易；寄给接手人的运费由平台承担。</li>
-          <li>乐器明细不公开；放手的人从心愿墙读过来信，最终决定赠予哪一位。</li>
+          <li>乐器明细不公开；放手的人从收到的心愿里读过来信，最终决定赠予哪一位。</li>
           <li>只识别是否同一人，不收集真实身份；原型阶段用昵称代替。</li>
         </ul>
       </aside>
@@ -732,6 +767,15 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     </div>
 
     <div class="admin-list" id="admin-list"></div>
+
+    <div class="section-head" style="margin-top:56px">
+      <div>
+        <div class="eyebrow">平台可见 · 私密来信</div>
+        <h2>收到的心愿</h2>
+        <p>心愿列表不向接手的人公开；这里汇总所有来信，供平台核对与放手的人选人。公开讨论区不显示这些内容。</p>
+      </div>
+    </div>
+    <div class="wish-grid" id="admin-wishes"></div>
   </section>
 </main>
 
@@ -744,7 +788,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
         <button class="install-entry" id="install-entry" type="button">装到手机主屏幕 ↗</button>
       </div>
       <div class="footer-links">
-        <button data-nav="home">首页</button><button data-nav="wishes">心愿墙</button><button data-nav="publish">交出乐器</button>
+        <button data-nav="home">首页</button><button data-nav="wishes">我的心愿单</button><button data-nav="forum">讨论区</button><button data-nav="publish">交出乐器</button>
         <button data-nav="mine">我的交接</button><button data-nav="admin">平台工作台</button><button type="button" class="install-open">装到主屏幕</button>
       </div>
     </div>
@@ -781,7 +825,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
       </div>
       <button class="modal-close" id="wish-close" aria-label="关闭">×</button>
     </div>
-    <div class="modal-instrument">以 <strong id="wish-nick-label">树歌</strong> 的身份留言。乐器不在墙上陈列，放手的人会从这些心愿里选一位赠予。</div>
+    <div class="modal-instrument">以 <strong id="wish-nick-label">树歌</strong> 的身份留下心愿。心愿列表不公开，只有放手的人与平台能读到，并由放手的人决定赠予哪一位。</div>
     <form id="wish-form">
       <div class="form-group"><label for="wish-want">希望接住什么样的乐器</label><select id="wish-want" required></select></div>
       <div class="form-group"><label for="wish-music">你在做什么音乐</label><textarea id="wish-music" required placeholder="在练什么、写什么、和谁一起玩？"></textarea></div>
@@ -814,6 +858,50 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
   </div>
 </div>
 
+<!-- 讨论区发帖弹窗 -->
+<div class="modal-mask" id="post-mask" role="dialog" aria-modal="true" aria-labelledby="post-title">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">公开讨论</div>
+        <h2 id="post-title">发起话题</h2>
+      </div>
+      <button class="modal-close" id="post-close" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-instrument">以 <strong id="post-nick-label">树歌</strong> 的身份发帖。请勿公开待赠乐器明细、他人心愿内容或选人结果。</div>
+    <form id="post-form">
+      <div class="form-group"><label for="post-board">版块</label><select id="post-board" required></select></div>
+      <div class="form-group"><label for="post-title-input">话题标题</label><input id="post-title-input" type="text" required placeholder="一句话说清想聊什么"></div>
+      <div class="form-group"><label for="post-body">正文</label><textarea id="post-body" required placeholder="聊音乐、保养、交接故事或平台理念……"></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="post-cancel">先不发了</button>
+        <button type="submit" class="btn">发布话题</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 讨论区回复弹窗 -->
+<div class="modal-mask" id="reply-mask" role="dialog" aria-modal="true" aria-labelledby="reply-title">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">公开讨论</div>
+        <h2 id="reply-title">回复话题</h2>
+      </div>
+      <button class="modal-close" id="reply-close" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-instrument" id="reply-target"></div>
+    <form id="reply-form">
+      <div class="form-group"><label for="reply-body">你的回复</label><textarea id="reply-body" required placeholder="友善地聊聊，不公开待赠乐器明细与心愿内容。"></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="reply-cancel">先不回复</button>
+        <button type="submit" class="btn">发表回复</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- 小程序码确认同一人（配置 AUTH_API 后启用，对应文档 6.3 节） -->
 <div class="modal-mask" id="qr-mask" role="dialog" aria-modal="true" aria-labelledby="qr-title">
   <div class="modal">
@@ -842,6 +930,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
 
   var KEY_ITEMS = 'xusheng_instruments_v1';
   var KEY_WISHES = 'xusheng_wishes_v1';
+  var KEY_POSTS = 'xusheng_posts_v1';
   var KEY_NICK = 'xusheng_nickname_v1';
   // 填入 server/server.js 的 HTTPS 地址后，顶栏会出现「扫码确认同一人」入口（文档 6.3 节）
   var AUTH_API = '';
@@ -853,6 +942,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
   };
   var STATUS_TEXT = {available:'等待赠予', pending:'已选定', handed:'已交接'};
   var WISH_STATUS_TEXT = {open:'等待被选中', chosen:'已被选中'};
+  var BOARDS = ['音乐日常','保养与维修','交接故事','理念与建议'];
 
   // 渐变色板，全部本地生成，不依赖外部图床
   var PALETTES = [
@@ -1024,7 +1114,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
         fullStory:'它比我更耐心。考完级之后我转向了电吉他，它一直被好好放在琴盒里。写这张卡片的时候又打开琴盒闻了一下木头味，还是决定让它继续走。',
         flaws:'琴颈背面有轻微摩擦痕，面板无裂纹；已换新弦。',
         inspection:'已清洁、换弦、调音，可正常演奏。',
-        shipping:'包邮到平台', image:'', status:'pending', stage:'等待放手的人确认',
+        shipping:'包邮到平台', image:'', status:'pending', stage:'已选定心愿 · 待平台寄出',
         owner:'温叙', applicant:'树歌',
         applyWhy:'我一直在练古典指法，手里这把琴弦距偏高，很想认真接住一把适合练基础练习曲的琴，也会好好保养它。',
         applyMusic:'目前跟老师学古典吉他，每天练一小时卡尔卡西，周末和两位朋友做小型室内合奏。',
@@ -1114,12 +1204,67 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     try{ localStorage.setItem(KEY_NICK, v); }catch(e){}
   }
 
+  function seedPosts(){
+    var now = Date.now();
+    return [
+      {
+        id:'post_1', nick:'许临', board:'交接故事',
+        title:'那把琴在柜子里安静了三年，今天终于又有人弹它了',
+        body:'签收照片发来的时候，我看了很久。不是因为它变新了，而是它终于又出现在某个人的房间里。放手不是结束，是换一个人继续写下去。',
+        createdAt:now-900000,
+        replies:[
+          {id:'rep_1', nick:'林可', body:'读到这里很打动我。我也有一件闲置很久的，正在认真写它的来历。', createdAt:now-800000}
+        ]
+      },
+      {
+        id:'post_2', nick:'沈知白', board:'保养与维修',
+        title:'木头乐器过冬：加湿与存放的几个小习惯',
+        body:'北方暖气房湿度常常掉到 30% 以下，琴盒里放一块加湿海绵、别贴着暖气片、每周开盒检查一次 Panel 与琴颈，比事后补救省力得多。',
+        createdAt:now-700000,
+        replies:[
+          {id:'rep_2', nick:'周砚', body:'补充一条：长时间不弹也记得把弦松半音，别一下子全松掉。', createdAt:now-600000}
+        ]
+      },
+      {
+        id:'post_3', nick:'小满', board:'音乐日常',
+        title:'下班后半小时，是我一天里最安静的时候',
+        body:'不用练得多快，四根弦随便拨一拨，把白天的噪声慢慢放下来。很庆幸现在有了一件能陪我做完这件事的乐器。',
+        createdAt:now-500000,
+        replies:[]
+      },
+      {
+        id:'post_4', nick:'程野', board:'理念与建议',
+        title:'为什么「不标价、不排名」让人松了一口气',
+        body:'不再比较谁的东西更贵、谁的条件更好，剩下的就只有：你为什么想认真做音乐，以及我愿不愿意把它交给你。这样的交接轻很多。',
+        createdAt:now-400000,
+        replies:[]
+      }
+    ];
+  }
+  function loadPosts(){
+    try{
+      var raw = localStorage.getItem(KEY_POSTS);
+      if(raw){ var arr = JSON.parse(raw); if(Array.isArray(arr)) return arr; }
+    }catch(e){}
+    var s = seedPosts();
+    savePosts(s);
+    return s;
+  }
+  function savePosts(arr){
+    try{ localStorage.setItem(KEY_POSTS, JSON.stringify(arr)); }
+    catch(e){ toast('浏览器存储空间不足，发帖可能未能保存'); }
+  }
+  function findPost(id){ return posts.find(function(p){ return p.id === id; }); }
+
   var items = load();
   var wishes = loadWishes();
+  var posts = loadPosts();
   var nick = getNick();
   var currentView = 'home';
   var currentDetailId = null;
   var chooseItemId = null;
+  var replyPostId = null;
+  var currentBoard = '全部';
   var mineTab = 'given';
 
   var $ = function(id){ return document.getElementById(id); };
@@ -1159,8 +1304,14 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
   function waitingCount(){ return items.filter(function(i){ return i.status === 'available'; }).length; }
   function openWishCount(){ return wishes.filter(function(w){ return w.status === 'open'; }).length; }
   function wishStripHTML(){
-    return '<span>WISH WALL / 乐器不公开陈列 · 仅显示状态</span>'+
-      '<span>目前有 <strong>' + waitingCount() + '</strong> 件乐器等待托付 · <strong>' + openWishCount() + '</strong> 条心愿等待被选中</span>';
+    var mine = wishes.filter(function(w){ return w.nick === nick; }).length;
+    return '<span>PRIVATE / 心愿仅本人、放手的人与平台可见</span>'+
+      '<span>目前有 <strong>' + waitingCount() + '</strong> 件乐器等待托付 · 你留下了 <strong>' + mine + '</strong> 条心愿</span>';
+  }
+  function forumStripHTML(){
+    return '<span>FORUM / 公开讨论 · 不涉待赠乐器明细与心愿</span>'+
+      '<span>共 <strong>' + posts.length + '</strong> 个话题 · <strong>' +
+      posts.reduce(function(n,p){ return n + (p.replies ? p.replies.length : 0); }, 0) + '</strong> 条回复</span>';
   }
   function wishCardHTML(w){
     var isMine = w.nick === nick;
@@ -1192,27 +1343,56 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
   function renderHome(){
     renderStats();
     syncFormOptions();
-    $('home-wish-strip').innerHTML = wishStripHTML();
-    var preview = wishes.slice(0,5);
+    $('home-forum-strip').innerHTML = forumStripHTML();
+    var preview = posts.slice(0,5);
     $('home-preview').innerHTML = preview.length
-      ? preview.map(function(w){
-          var cls = w.status === 'chosen' ? 'status' : 'status pending';
-          return '<tr>'+
-            '<th scope="row">' + esc(w.nick) + (w.nick === nick ? ' <span style="font-weight:400;color:var(--green)">(我)</span>' : '') + '</th>'+
-            '<td class="col-want">' + esc(w.wantType || '不限') + '</td>'+
-            '<td class="col-note">' + esc(w.music) + '</td>'+
-            '<td class="col-status"><span class="' + cls + '"><i></i>' + (WISH_STATUS_TEXT[w.status] || '等待被选中') + '</span></td>'+
+      ? preview.map(function(p){
+          return '<tr data-forum-post="' + esc(p.id) + '" style="cursor:pointer">'+
+            '<th scope="rowgroup">' + esc(p.board) + '</th>'+
+            '<th scope="row">' + esc(p.title) + '</th>'+
+            '<td class="col-note">' + esc(p.nick) + ' · ' + new Date(p.createdAt).toLocaleDateString('zh-CN') + '</td>'+
+            '<td class="col-status"><span class="status"><i></i>' + (p.replies ? p.replies.length : 0) + ' 回复</span></td>'+
           '</tr>';
         }).join('')
-      : '<tr><td colspan="4"><div class="empty"><p>还没有心愿留言，去写下第一条吧。</p></div></td></tr>';
+      : '<tr><td colspan="4"><div class="empty"><p>还没有话题，去讨论区发起第一条吧。</p></div></td></tr>';
   }
 
   function renderWishes(){
     syncFormOptions();
+    $('wish-view-nick').textContent = nick;
     $('wish-strip').innerHTML = wishStripHTML();
-    $('wish-grid').innerHTML = wishes.length
-      ? wishes.slice().reverse().map(wishCardHTML).join('')
-      : '<div class="empty" style="grid-column:1/-1"><strong>还没有心愿留言</strong><p>写下你在做什么音乐、为什么想接住一件乐器。</p></div>';
+    var mine = wishes.filter(function(w){ return w.nick === nick; });
+    $('wish-grid').innerHTML = mine.length
+      ? mine.slice().reverse().map(wishCardHTML).join('')
+      : '<div class="empty" style="grid-column:1/-1"><strong>你还没有留下心愿</strong><p>写下你在做什么音乐、为什么想接住一件乐器；只有放手的人与平台能读到。</p></div>';
+  }
+
+  function postCardHTML(p){
+    var replies = p.replies || [];
+    return '<article class="post-card">'+
+      '<div class="post-card-head"><span class="post-board">' + esc(p.board) + '</span>'+
+        '<span class="post-meta">' + esc(p.nick) + ' · ' + new Date(p.createdAt).toLocaleDateString('zh-CN') + '</span></div>'+
+      '<h3>' + esc(p.title) + '</h3>'+
+      '<p class="post-body">' + esc(p.body) + '</p>'+
+      '<div class="post-foot"><span class="post-meta">' + replies.length + ' 条回复</span>'+
+        '<button class="btn-text" data-reply="'+esc(p.id)+'">回复这个话题 →</button></div>'+
+      (replies.length ? '<div class="post-replies">' + replies.map(function(r){
+        return '<div class="post-reply"><strong>' + esc(r.nick) + '</strong>' + esc(r.body) +
+          '<time>' + new Date(r.createdAt).toLocaleDateString('zh-CN') + '</time></div>';
+      }).join('') + '</div>' : '')+
+    '</article>';
+  }
+
+  function renderForum(){
+    syncFormOptions();
+    var tabs = ['全部'].concat(BOARDS);
+    $('board-tabs').innerHTML = tabs.map(function(b){
+      return '<button data-board="' + esc(b) + '"' + (currentBoard === b ? ' class="active"' : '') + '>' + esc(b) + '</button>';
+    }).join('');
+    var list = posts.filter(function(p){ return currentBoard === '全部' || p.board === currentBoard; });
+    $('post-list').innerHTML = list.length
+      ? list.slice().reverse().map(postCardHTML).join('')
+      : '<div class="empty"><p>这个版块还没有话题。</p></div>';
   }
 
   function renderDetail(){
@@ -1237,8 +1417,8 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
           '<div class="detail-block"><h4>运费方式</h4><p>' + esc(SHIPPING_DESC[it.shipping] || '由放手的人寄到平台；平台承担寄给你的运费') + '</p></div>'+
           '<div class="detail-actions">'+
             '<span class="detail-footnote" style="margin:0">' + (isOwner && it.status === 'available'
-              ? '这件琴不公开陈列；到「我的交接」从心愿墙选一位赠予。'
-              : (isChosen ? '放手的人从心愿墙选中了你，平台已把明细如实告知。' : '已选定心愿，等待平台寄出。')) + '</span>'+
+              ? '这件琴不公开陈列；到「我的交接」从收到的心愿中选一位赠予。'
+              : (isChosen ? '放手的人从收到的心愿里选中了你，平台已把明细如实告知。' : '已选定心愿，等待平台寄出。')) + '</span>'+
           '</div>'+
         '</div>'+
       '</div>';
@@ -1246,7 +1426,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
 
   function handoffCardHTML(it, isGiven){
     var statusLine = it.status === 'handed' ? '已签收 · 交接完成'
-      : (it.status === 'pending' ? (it.stage || '已选定心愿 · 待寄出') : '等待从心愿墙选一位');
+      : (it.status === 'pending' ? (it.stage || '已选定心愿 · 待寄出') : '等待从收到的心愿中选一位');
     var trackingLabel = isGiven ? '寄往平台单号' : '平台寄出单号';
     var tracking = isGiven ? it.inboundTracking : it.outboundTracking;
     var actions = '';
@@ -1285,7 +1465,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
         '<p class="handoff-story">' + esc(it.story) + '</p>'+
         '<div class="handoff-meta">'+
           '<div>放手的人：<strong>'+esc(it.owner || '—')+'</strong></div>'+
-          (isGiven ? '<div>选中赠予：<strong>'+esc(it.applicant || '待从心愿墙选择')+'</strong></div>' : '')+
+          (isGiven ? '<div>选中赠予：<strong>'+esc(it.applicant || '待从收到的心愿中选择')+'</strong></div>' : '')+
           '<div>'+trackingLabel+'：<strong>'+(tracking ? '<span class="tracking">'+esc(tracking)+'</span>' : '待寄出')+'</strong></div>'+
           '<div>城市：<strong>'+esc(it.city)+'</strong></div>'+
         '</div>'+
@@ -1307,7 +1487,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     $('handoff-list').innerHTML = list.length
       ? list.map(function(i){ return handoffCardHTML(i, mineTab === 'given'); }).join('')
       : '<div class="empty"><strong>' + (mineTab === 'given' ? '还没有交出的乐器' : '还没有被选中的交接') + '</strong>'+
-        '<p>' + (mineTab === 'given' ? '填好一件乐器的故事，就可以从心愿墙选一位赠予。' : '去心愿墙写下你的心愿，由放手的人决定赠予谁。') + '</p></div>';
+        '<p>' + (mineTab === 'given' ? '填好一件乐器的故事，就可以从收到的心愿中选一位赠予。' : '去「我的心愿单」写下心愿，由放手的人决定赠予谁。') + '</p></div>';
   }
 
   // 平台工作台：机构中介的检验、阶段一维护与交接节点
@@ -1322,6 +1502,9 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     };
   }
   function renderAdmin(){
+    $('admin-wishes').innerHTML = wishes.length
+      ? wishes.slice().reverse().map(wishCardHTML).join('')
+      : '<div class="empty" style="grid-column:1/-1"><p>暂时还没有收到心愿。</p></div>';
     var intake = items.filter(function(i){ return i.status === 'available'; }).length;
     var pending = items.filter(function(i){ return i.status === 'pending'; }).length;
     var handed = items.filter(function(i){ return i.status === 'handed'; }).length;
@@ -1360,7 +1543,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
       if(it.status === 'handed') actions += '<span class="admin-tag">交接完成</span>';
       var applicantLine = it.applicant
         ? '<div class="care-meta">来自心愿的选择：'+esc(it.applicant)+' · '+esc(it.applyMusic || '未填写正在做的音乐')+'<br>'+esc(it.applyWhy || '')+'</div>'
-        : '<div class="care-meta">尚未选定心愿；明细不对外公开，由放手的人从心愿墙选人。</div>';
+        : '<div class="care-meta">尚未选定心愿；明细不对外公开，由放手的人从收到的心愿中选人。</div>';
       return '<article class="admin-card">'+
         '<div class="admin-card-head"><div>'+
           '<h3>'+esc(it.name)+statusPill(it)+'</h3>'+
@@ -1394,6 +1577,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
   function render(){
     if(currentView === 'home') renderHome();
     else if(currentView === 'wishes') renderWishes();
+    else if(currentView === 'forum') renderForum();
     else if(currentView === 'detail') renderDetail();
     else if(currentView === 'mine') renderMine();
     else if(currentView === 'admin') renderAdmin();
@@ -1414,7 +1598,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     var it = items.find(function(x){ return x.id === itemId; });
     if(!it || it.status !== 'available') return;
     chooseItemId = itemId;
-    $('choose-instrument').innerHTML = '为 <strong>' + esc(it.name) + '</strong> 选一位赠予对象。对方被选中后，平台才会把这件琴的来历与瑕疵如实告知。';
+    $('choose-instrument').innerHTML = '为 <strong>' + esc(it.name) + '</strong> 选一位赠予对象。这些来信只有放手的人与平台可见；对方被选中后，平台才会把这件琴的来历与瑕疵如实告知。';
     var open = wishes.filter(function(w){ return w.status === 'open'; });
     $('choose-list').innerHTML = open.length
       ? open.slice().reverse().map(function(w){
@@ -1427,10 +1611,29 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
             '<button class="btn btn-sm" data-give="'+esc(w.id)+'">赠予 TA</button>'+
           '</div>';
         }).join('')
-      : '<div class="empty"><p>心愿墙暂时还没有等待中的心愿。</p></div>';
+      : '<div class="empty"><p>暂时还没有等待中的心愿。</p></div>';
     $('choose-mask').classList.add('open');
   }
   function closeChooseModal(){ $('choose-mask').classList.remove('open'); chooseItemId = null; }
+
+  // 讨论区发帖与回帖
+  function openPostModal(){
+    syncFormOptions();
+    $('post-nick-label').textContent = nick;
+    $('post-board').innerHTML = BOARDS.map(function(b){ return '<option value="'+esc(b)+'">'+esc(b)+'</option>'; }).join('');
+    $('post-mask').classList.add('open');
+    $('post-title-input').focus();
+  }
+  function closePostModal(){ $('post-mask').classList.remove('open'); }
+  function openReplyModal(id){
+    var p = findPost(id);
+    if(!p) return;
+    replyPostId = id;
+    $('reply-target').innerHTML = '回复：<strong>' + esc(p.title) + '</strong> · ' + esc(p.board);
+    $('reply-mask').classList.add('open');
+    $('reply-body').focus();
+  }
+  function closeReplyModal(){ $('reply-mask').classList.remove('open'); replyPostId = null; }
 
   // 图片压缩后存 localStorage
   function readImage(file, maxSide, cb){
@@ -1462,6 +1665,12 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     }
     var navBtn = e.target.closest('[data-nav]');
     if(navBtn){ navigate(navBtn.getAttribute('data-nav')); return; }
+    var boardBtn = e.target.closest('[data-board]');
+    if(boardBtn){ currentBoard = boardBtn.getAttribute('data-board'); renderForum(); return; }
+    var replyBtn = e.target.closest('[data-reply]');
+    if(replyBtn){ openReplyModal(replyBtn.getAttribute('data-reply')); return; }
+    var forumRow = e.target.closest('[data-forum-post]');
+    if(forumRow){ currentBoard = '全部'; navigate('forum'); return; }
     var chooseBtn = e.target.closest('[data-choose]');
     if(chooseBtn){ openChooseModal(chooseBtn.getAttribute('data-choose')); return; }
     var giveBtn = e.target.closest('[data-give]');
@@ -1569,6 +1778,46 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
 
   $('detail-back').addEventListener('click', function(){ navigate('mine'); });
   $('open-wish').addEventListener('click', openWishModal);
+  $('open-post').addEventListener('click', openPostModal);
+  $('post-close').addEventListener('click', closePostModal);
+  $('post-cancel').addEventListener('click', closePostModal);
+  $('post-mask').addEventListener('click', function(e){ if(e.target === $('post-mask')) closePostModal(); });
+  $('post-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var title = $('post-title-input').value.trim();
+    var body = $('post-body').value.trim();
+    var board = $('post-board').value;
+    if(!title || !body || !board) return;
+    posts.push({
+      id: 'post_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,6),
+      nick: nick, board: board, title: title, body: body, createdAt: Date.now(), replies: []
+    });
+    savePosts(posts);
+    currentBoard = '全部';
+    this.reset();
+    closePostModal();
+    toast('话题已发布到讨论区');
+    renderForum();
+  });
+  $('reply-close').addEventListener('click', closeReplyModal);
+  $('reply-cancel').addEventListener('click', closeReplyModal);
+  $('reply-mask').addEventListener('click', function(e){ if(e.target === $('reply-mask')) closeReplyModal(); });
+  $('reply-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var p = findPost(replyPostId);
+    var body = $('reply-body').value.trim();
+    if(!p || !body) return;
+    p.replies = p.replies || [];
+    p.replies.push({
+      id: 'rep_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,6),
+      nick: nick, body: body, createdAt: Date.now()
+    });
+    savePosts(posts);
+    this.reset();
+    closeReplyModal();
+    toast('回复已发表');
+    renderForum();
+  });
 
   $('tab-given').addEventListener('click', function(){ mineTab = 'given'; renderMine(); });
   $('tab-taken').addEventListener('click', function(){ mineTab = 'taken'; renderMine(); });
@@ -1599,6 +1848,8 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     if(currentView === 'mine') renderMine();
     else if(currentView === 'wishes') renderWishes();
     else if(currentView === 'home') renderHome();
+    else if(currentView === 'forum') renderForum();
+    else if(currentView === 'admin') renderAdmin();
   });
 
   $('wish-close').addEventListener('click', closeWishModal);
@@ -1607,7 +1858,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
   $('choose-close').addEventListener('click', closeChooseModal);
   $('choose-cancel').addEventListener('click', closeChooseModal);
   $('choose-mask').addEventListener('click', function(e){ if(e.target === $('choose-mask')) closeChooseModal(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeWishModal(); closeChooseModal(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeWishModal(); closeChooseModal(); closePostModal(); closeReplyModal(); } });
   $('wish-form').addEventListener('submit', function(e){
     e.preventDefault();
     var w = {
@@ -1625,7 +1876,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     saveWishes(wishes);
     this.reset();
     closeWishModal();
-    toast('心愿已留在墙上，等放手的人来读');
+    toast('心愿已私密保存，只有放手的人与平台能读到');
     navigate('wishes');
   });
 
@@ -1660,7 +1911,7 @@ main{max-width:var(--container);margin:0 auto;padding:0 32px 0}
     this.reset();
     $('pub-preview').innerHTML = '';
     pubImageData = '';
-    toast('已交给平台，明细不公开展示；可在「我的交接」从心愿墙选一位');
+    toast('已交给平台，明细不公开展示；可在「我的交接」从收到的心愿中选一位');
     mineTab = 'given';
     navigate('mine');
   });

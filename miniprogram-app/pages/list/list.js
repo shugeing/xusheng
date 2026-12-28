@@ -2,8 +2,9 @@ var data = require('../../utils/data.js')
 
 Page({
   data: {
+    nick: '',
     waiting: 0,
-    openWishes: 0,
+    myCount: 0,
     wishes: []
   },
   onShow: function () {
@@ -15,10 +16,9 @@ Page({
     var wishes = []
     for (var i = all.length - 1; i >= 0; i--) {
       var w = all[i]
+      if (w.nick !== nick) continue
       wishes.push({
         id: w.id,
-        nick: w.nick,
-        isMine: w.nick === nick,
         wantType: w.wantType || '不限',
         music: w.music,
         why: w.why,
@@ -29,8 +29,9 @@ Page({
       })
     }
     this.setData({
+      nick: nick,
       waiting: data.waitingCount(),
-      openWishes: data.openWishCount(),
+      myCount: wishes.length,
       wishes: wishes
     })
   },
@@ -44,7 +45,7 @@ Page({
     var that = this
     wx.showModal({
       title: '撤回心愿',
-      content: '撤回后这条心愿会从心愿墙移除。',
+      content: '撤回后这条心愿会从心愿单移除。',
       success: function (res) {
         if (res.confirm) {
           data.deleteWish(id)

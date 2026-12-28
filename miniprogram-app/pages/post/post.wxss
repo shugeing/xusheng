@@ -1,0 +1,23 @@
+.head { margin-bottom: 20rpx; }
+.board-tag {
+  font-size: 19rpx;
+  color: #2F5BD0;
+  background: #EDF2FD;
+  border-radius: 8rpx;
+  padding: 4rpx 14rpx;
+}
+.meta { font-size: 19rpx; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.title { font-size: 42rpx; line-height: 1.4; margin-bottom: 20rpx; }
+.body { font-size: 28rpx; color: #444444; line-height: 1.95; white-space: pre-wrap; }
+.reply-head { font-size: 24rpx; font-weight: 700; color: #171717; margin: 24rpx 0 16rpx; }
+.reply {
+  border: 1rpx solid #E6E6E6;
+  border-radius: 10rpx;
+  background: #FAFAFA;
+  padding: 20rpx 22rpx;
+  margin-bottom: 14rpx;
+}
+.reply .strong { font-size: 24rpx; color: #171717; font-weight: 700; }
+.reply-body { font-size: 25rpx; color: #444444; line-height: 1.85; margin-top: 8rpx; }
+.reply-box { margin-top: 32rpx; }
+.submit { width: 100%; margin-top: 12rpx; }

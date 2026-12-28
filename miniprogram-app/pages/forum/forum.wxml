@@ -1,0 +1,32 @@
+<view class="page-wrap">
+  <view class="eyebrow">公开讨论 · 音乐与交接</view>
+  <view class="h2 serif">讨论区</view>
+  <view class="muted desc">聊音乐、聊保养、聊一件琴继续发声的故事。这里不公开待赠乐器明细，不转述任何人的心愿，也不公布谁被选中或落选。</view>
+
+  <button class="btn cta" bindtap="openNew">发起话题</button>
+
+  <scroll-view class="board-tabs" scroll-x="true">
+    <view class="board {{board === item ? 'active' : ''}}" wx:for="{{boards}}" wx:key="*this" data-board="{{item}}" bindtap="switchBoard">{{item}}</view>
+  </scroll-view>
+
+  <view class="post-card" wx:for="{{posts}}" wx:key="id" data-id="{{item.id}}" bindtap="openPost">
+    <view class="between head">
+      <text class="board-tag">{{item.board}}</text>
+      <text class="muted meta">{{item.nick}} · {{item.date}}</text>
+    </view>
+    <view class="title serif">{{item.title}}</view>
+    <view class="muted excerpt">{{item.body}}</view>
+    <view class="hairline"></view>
+    <view class="between foot">
+      <text class="muted meta">{{item.replyCount}} 条回复</text>
+      <text class="go">查看 →</text>
+    </view>
+  </view>
+
+  <view wx:if="{{posts.length === 0}}" class="empty">
+    <view>这个版块还没有话题</view>
+    <view class="muted">点「发起话题」写下第一条。</view>
+  </view>
+
+  <view class="note">原型阶段讨论区数据只保存在本机，用来演示版块、发帖与回帖结构；接上后端后才会成为真正跨设备的公开讨论区。</view>
+</view>

@@ -27,7 +27,7 @@
         <view class="muted stage">{{item.stageText}}</view>
         <view class="hairline"></view>
         <view class="meta">放手的人：<text class="strong">{{item.owner}}</text></view>
-        <view class="meta" wx:if="{{tab === 'given'}}">选中赠予：<text class="strong">{{item.applicant || '待从心愿墙选择'}}</text></view>
+        <view class="meta" wx:if="{{tab === 'given'}}">选中赠予：<text class="strong">{{item.applicant || '待从收到的心愿中选择'}}</text></view>
         <view class="meta">{{item.trackingLabel}}：<text class="strong">{{item.trackingNo}}</text></view>
         <view class="muted apply" wx:if="{{tab === 'taken' && item.applyWhy}}">我留在心愿里的话：{{item.applyWhy}}</view>
         <view class="muted apply" wx:if="{{tab === 'given' && item.applyWhy}}">你选中的心愿：{{item.applyWhy}}</view>
@@ -45,6 +45,6 @@
   </block>
   <view wx:else class="empty">
     <view>{{tab === 'given' ? '还没有交出的乐器' : '还没有被选中的交接'}}</view>
-    <view class="muted">{{tab === 'given' ? '填好一件乐器的故事，就可以从心愿墙选一位赠予。' : '去心愿墙写下你的心愿，由放手的人决定赠予谁。'}}</view>
+    <view class="muted">{{tab === 'given' ? '填好一件乐器的故事，就可以从收到的心愿中选一位赠予。' : '去「心愿单」写下心愿，由放手的人决定赠予谁。'}}</view>
   </view>
 </view>

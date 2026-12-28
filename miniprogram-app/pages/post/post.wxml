@@ -1,0 +1,25 @@
+<view class="page-wrap" wx:if="{{post}}">
+  <view class="between head">
+    <text class="board-tag">{{post.board}}</text>
+    <text class="muted meta">{{post.nick}} · {{post.date}}</text>
+  </view>
+  <view class="h1 serif title">{{post.title}}</view>
+  <view class="body serif">{{post.body}}</view>
+
+  <view class="hairline"></view>
+  <view class="reply-head">回复 · {{post.replies.length}}</view>
+  <view class="reply" wx:for="{{post.replies}}" wx:key="id">
+    <view class="between">
+      <text class="strong">{{item.nick}}</text>
+      <text class="muted meta">{{item.date}}</text>
+    </view>
+    <view class="reply-body">{{item.body}}</view>
+  </view>
+
+  <view class="reply-box">
+    <text class="field-label">写下回复</text>
+    <textarea class="textarea" placeholder="友善地聊聊，不公开待赠乐器明细与心愿内容。" value="{{reply}}" data-field="reply" bindinput="onInput"></textarea>
+    <button class="btn submit" bindtap="submitReply">发表回复</button>
+  </view>
+</view>
+<view wx:else class="empty">话题不存在。</view>

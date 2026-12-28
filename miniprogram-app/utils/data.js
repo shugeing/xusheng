@@ -1,5 +1,6 @@
 var KEY_ITEMS = 'xusheng_instruments_v1'
 var KEY_WISHES = 'xusheng_wishes_v1'
+var KEY_POSTS = 'xusheng_posts_v1'
 var KEY_NICK = 'xusheng_nickname_v1'
 
 var TYPES = ['吉他', '尤克里里', '小提琴', '长笛', '口琴', '键盘']
@@ -11,6 +12,7 @@ var SHIPPING_DESC = {
 }
 var STATUS_TEXT = { available: '等待赠予', pending: '已选定', handed: '已交接' }
 var WISH_STATUS_TEXT = { open: '等待被选中', chosen: '已被选中' }
+var BOARDS = ['音乐日常', '保养与维修', '交接故事', '理念与建议']
 var PALETTES = [
   ['#EDF2FD', '#DBE5FA'],
   ['#F2F2F2', '#E6E6E6'],
@@ -264,8 +266,82 @@ function openWishCount () {
   return loadWishes().filter(function (w) { return w.status === 'open' }).length
 }
 
+function seedPosts () {
+  var now = Date.now()
+  return [
+    {
+      id: 'post_1', nick: '许临', board: '交接故事',
+      title: '那把琴在柜子里安静了三年，今天终于又有人弹它了',
+      body: '签收照片发来的时候，我看了很久。不是因为它变新了，而是它终于又出现在某个人的房间里。放手不是结束，是换一个人继续写下去。',
+      createdAt: now - 900000,
+      replies: [
+        { id: 'rep_1', nick: '林可', body: '读到这里很打动我。我也有一件闲置很久的，正在认真写它的来历。', createdAt: now - 800000 }
+      ]
+    },
+    {
+      id: 'post_2', nick: '沈知白', board: '保养与维修',
+      title: '木头乐器过冬：加湿与存放的几个小习惯',
+      body: '北方暖气房湿度常常掉到 30% 以下，琴盒里放一块加湿海绵、别贴着暖气片、每周开盒检查一次面板与琴颈，比事后补救省力得多。',
+      createdAt: now - 700000,
+      replies: [
+        { id: 'rep_2', nick: '周砚', body: '补充一条：长时间不弹也记得把弦松半音，别一下子全松掉。', createdAt: now - 600000 }
+      ]
+    },
+    {
+      id: 'post_3', nick: '小满', board: '音乐日常',
+      title: '下班后半小时，是我一天里最安静的时候',
+      body: '不用练得多快，四根弦随便拨一拨，把白天的噪声慢慢放下来。很庆幸现在有了一件能陪我做完这件事的乐器。',
+      createdAt: now - 500000,
+      replies: []
+    },
+    {
+      id: 'post_4', nick: '程野', board: '理念与建议',
+      title: '为什么「不标价、不排名」让人松了一口气',
+      body: '不再比较谁的东西更贵、谁的条件更好，剩下的就只有：你为什么想认真做音乐，以及我愿不愿意把它交给你。这样的交接轻很多。',
+      createdAt: now - 400000,
+      replies: []
+    }
+  ]
+}
+
+function loadPosts () {
+  try {
+    var raw = wx.getStorageSync(KEY_POSTS)
+    if (raw && raw.length) return raw
+  } catch (e) {}
+  var s = seedPosts()
+  savePosts(s)
+  return s
+}
+
+function savePosts (posts) {
+  try { wx.setStorageSync(KEY_POSTS, posts) } catch (e) {}
+}
+
+function findPost (id) {
+  var posts = loadPosts()
+  for (var i = 0; i < posts.length; i++) {
+    if (posts[i].id === id) return posts[i]
+  }
+  return null
+}
+
+function addReply (id, reply) {
+  var posts = loadPosts()
+  for (var i = 0; i < posts.length; i++) {
+    if (posts[i].id === id) {
+      posts[i].replies = posts[i].replies || []
+      posts[i].replies.push(reply)
+      break
+    }
+  }
+  savePosts(posts)
+  return posts
+}
+
 module.exports = {
   TYPES: TYPES,
+  BOARDS: BOARDS,
   SHIPPING_OPTIONS: SHIPPING_OPTIONS,
   SHIPPING_DESC: SHIPPING_DESC,
   STATUS_TEXT: STATUS_TEXT,
@@ -287,6 +363,10 @@ module.exports = {
   deleteWish: deleteWish,
   waitingCount: waitingCount,
   openWishCount: openWishCount,
+  loadPosts: loadPosts,
+  savePosts: savePosts,
+  findPost: findPost,
+  addReply: addReply,
   getNick: getNick,
   setNick: setNick
 }

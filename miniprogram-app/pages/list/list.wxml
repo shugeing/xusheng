@@ -1,17 +1,14 @@
 <view class="page-wrap">
-  <view class="eyebrow">接手的人 · 心愿留言</view>
-  <view class="h2 serif">心愿墙</view>
-  <view class="muted list-desc">乐器不公开陈列，也不接受按件挑选。把你想接住什么、正在做什么音乐、会怎么照顾它留在这里；由放手的人读过后决定赠予哪一位。</view>
+  <view class="eyebrow">接手的人 · 私密心愿单</view>
+  <view class="h2 serif">我的心愿单</view>
+  <view class="muted list-desc">这里只显示你以「{{nick}}」留下的心愿。心愿列表不公开展示，只有放手的人与平台能读到全部来信，并由放手的人决定赠予哪一位。</view>
 
-  <view class="wish-strip">目前有 {{waiting}} 件乐器等待托付 · {{openWishes}} 条心愿等待被选中</view>
+  <view class="wish-strip">目前有 {{waiting}} 件乐器等待托付 · 你留下了 {{myCount}} 条心愿</view>
   <button class="btn wish-cta" bindtap="openWish">写下我的心愿</button>
 
-  <view class="wish-card" wx:for="{{wishes}}" wx:key="id">
+  <view class="wish-card {{item.status === 'chosen' ? 'chosen' : ''}}" wx:for="{{wishes}}" wx:key="id">
     <view class="between head">
-      <view class="row">
-        <text class="author">{{item.nick}}</text>
-        <text class="tag mine" wx:if="{{item.isMine}}">我的心愿</text>
-      </view>
+      <text class="author">我的心愿</text>
       <view class="row">
         <text class="want">{{item.wantType}}</text>
         <text class="pill {{item.status === 'chosen' ? 'available' : 'pending'}}">{{item.statusText}}</text>
@@ -23,12 +20,12 @@
     <view class="hairline"></view>
     <view class="between foot">
       <text class="muted">{{item.date}}</text>
-      <text class="btn-text" wx:if="{{item.isMine && item.status === 'open'}}" data-id="{{item.id}}" bindtap="withdraw">撤回这条心愿</text>
+      <text class="btn-text" wx:if="{{item.status === 'open'}}" data-id="{{item.id}}" bindtap="withdraw">撤回这条心愿</text>
     </view>
   </view>
 
   <view wx:if="{{wishes.length === 0}}" class="empty">
-    <view>还没有心愿留言</view>
-    <view class="muted">写下你在做什么音乐、为什么想接住一件乐器。</view>
+    <view>你还没有留下心愿</view>
+    <view class="muted">写下你在做什么音乐、为什么想接住一件乐器；只有放手的人与平台能读到。</view>
   </view>
 </view>

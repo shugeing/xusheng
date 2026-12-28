@@ -1,0 +1,22 @@
+<view class="page-wrap">
+  <view class="eyebrow">公开讨论</view>
+  <view class="h2 serif">发起话题</view>
+  <view class="muted target">以「{{nick}}」的身份发帖。请勿公开待赠乐器明细、他人心愿内容或选人结果。</view>
+
+  <view class="field">
+    <text class="field-label">版块</text>
+    <picker mode="selector" range="{{boards}}" value="{{boardIndex}}" bindchange="onBoardChange">
+      <view class="picker-box between"><text>{{boards[boardIndex]}}</text><text class="muted">▾</text></view>
+    </picker>
+  </view>
+  <view class="field">
+    <text class="field-label">话题标题</text>
+    <input class="input" placeholder="一句话说清想聊什么" value="{{title}}" data-field="title" bindinput="onInput"></input>
+  </view>
+  <view class="field">
+    <text class="field-label">正文</text>
+    <textarea class="textarea" placeholder="聊音乐、保养、交接故事或平台理念……" value="{{body}}" data-field="body" bindinput="onInput"></textarea>
+  </view>
+
+  <button class="btn submit" bindtap="submit">发布话题</button>
+</view>

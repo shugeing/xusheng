@@ -5,8 +5,8 @@ Page({
     nick: '',
     stats: { hand: 0, owners: 0, photos: 0 },
     waiting: 0,
-    openWishes: 0,
-    wishPreview: []
+    forumCount: 0,
+    forumPreview: []
   },
   onShow: function () {
     var items = data.loadItems()
@@ -18,31 +18,37 @@ Page({
       if (items[i].status === 'handed') hand++
       if (items[i].feedbackPhoto) photos++
     }
-    var wishes = data.loadWishes().slice(0, 4).map(function (w) {
+    var posts = data.loadPosts()
+    var preview = posts.slice(0, 4).map(function (p) {
       return {
-        id: w.id,
-        nick: w.nick,
-        wantType: w.wantType || '不限',
-        music: w.music,
-        status: w.status,
-        statusText: data.WISH_STATUS_TEXT[w.status] || '等待被选中'
+        id: p.id,
+        board: p.board,
+        nick: p.nick,
+        title: p.title,
+        replyCount: p.replies ? p.replies.length : 0
       }
     })
     this.setData({
       nick: data.getNick(),
       stats: { hand: hand, owners: Object.keys(owners).length, photos: photos },
       waiting: data.waitingCount(),
-      openWishes: data.openWishCount(),
-      wishPreview: wishes
+      forumCount: posts.length,
+      forumPreview: preview
     })
   },
   goWishes: function () {
     wx.switchTab({ url: '/pages/list/list' })
+  },
+  goForum: function () {
+    wx.switchTab({ url: '/pages/forum/forum' })
   },
   goPublish: function () {
     wx.switchTab({ url: '/pages/publish/publish' })
   },
   goMine: function () {
     wx.switchTab({ url: '/pages/mine/mine' })
+  },
+  openPost: function (e) {
+    wx.navigateTo({ url: '/pages/post/post?id=' + e.currentTarget.dataset.id })
   }
 })

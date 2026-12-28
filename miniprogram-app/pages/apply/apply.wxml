@@ -1,7 +1,7 @@
 <view class="page-wrap">
   <view class="eyebrow">留心愿的人</view>
   <view class="h2 serif">写下我的心愿</view>
-  <view class="muted target">以「{{nick}}」的身份留言。乐器不在墙上陈列，放手的人会从这些心愿里选一位赠予。</view>
+  <view class="muted target">以「{{nick}}」的身份留下心愿。心愿列表不公开，只有放手的人与平台能读到，并由放手的人决定赠予哪一位。</view>
 
   <view class="field">
     <text class="field-label">希望接住什么样的乐器</text>
@@ -27,5 +27,5 @@
   </view>
 
   <button class="btn submit" bindtap="submit">把心愿留下来</button>
-  <view class="muted footnote">心愿只保存在本机，由放手的人读过后决定赠予谁</view>
+  <view class="muted footnote">心愿只保存在本机，仅放手的人与平台能读，不出现在讨论区</view>
 </view>

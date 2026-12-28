@@ -6,11 +6,11 @@
 
   <view class="eyebrow">续声纪 · 乐器交接平台</view>
   <view class="h1"><view>手里的琴，</view><view>交给<text class="accent">热爱音乐的人</text>继续走。</view></view>
-  <view class="lead muted">平台做力所能及的清洁、换弦与调音，但不把琴摆成货架。需要的人把心愿留在这里，由放手的人读过来信，决定赠予哪一位。不标价，不交易，不排名。</view>
+  <view class="lead muted">平台做力所能及的清洁、换弦与调音，但不把琴摆成货架。需要的人把心愿私密寄给放手的人与平台，由放手的人决定赠予哪一位；公开讨论区聊音乐与交接故事。不标价，不交易，不排名。</view>
 
   <view class="row actions">
-    <button class="btn" bindtap="goWishes">留下我的心愿 →</button>
-    <button class="btn btn-ghost" bindtap="goPublish">交出一件乐器</button>
+    <button class="btn" bindtap="goWishes">写下我的心愿 →</button>
+    <button class="btn btn-ghost" bindtap="goForum">去讨论区 →</button>
   </view>
   <view class="trust-line"><text class="trust-dot"></text><text>网页 PWA | 微信小程序 | 离线可用</text></view>
 
@@ -46,7 +46,7 @@
   <view class="block">
     <view class="block-index">01 <text>放手的人</text></view>
     <view class="h2 block-title">把琴的故事，<text class="accent">如实写下来。</text></view>
-    <view class="block-desc">交出不再使用的乐器，写明它的来历、使用痕迹与当前状态。明细不公开展示；等心愿墙上的来信攒够，由你读过后决定赠予哪一位。</view>
+    <view class="block-desc">交出不再使用的乐器，写明它的来历、使用痕迹与当前状态。明细不公开展示；等收到的心愿攒够，由你读过后决定赠予哪一位。</view>
     <view class="check-list"><text>明细不公开</text><text>瑕疵如实记录</text><text>保留最终选择权</text></view>
     <view class="mini-stage">
       <text class="mono-label">HANDOFF FORM / 交接档案</text>
@@ -77,11 +77,11 @@
 
   <view class="block">
     <view class="block-index">03 <text>留心愿的人</text></view>
-    <view class="h2 block-title">不挑琴，<text class="accent">只把心愿留下来。</text></view>
-    <view class="block-desc">写下你在做什么音乐、为什么想接住一件乐器、会怎么照顾它。被选中之后，平台才把那件琴的来历与瑕疵如实告诉你；签收后的照片回传完全自愿。</view>
-    <view class="check-list"><text>音乐自述与心愿</text><text>由放手的人选人</text><text>照片回传自愿</text></view>
+    <view class="h2 block-title">不挑琴，<text class="accent">只把心愿寄出去。</text></view>
+    <view class="block-desc">写下你在做什么音乐、为什么想接住一件乐器、会怎么照顾它。心愿只给放手的人与平台读，不公开展示；被选中后，平台才把那件琴的来历与瑕疵如实告诉你。</view>
+    <view class="check-list"><text>心愿私密</text><text>由放手的人选人</text><text>照片回传自愿</text></view>
     <view class="mini-stage">
-      <text class="mono-label">WISH WALL / 心愿留言</text>
+      <text class="mono-label">PRIVATE / 私密心愿单</text>
       <view class="stage-rule"></view>
       <view class="stage-row"><text>01 写下心愿</text><text class="accent-mono">DONE</text></view>
       <view class="stage-row"><text>02 放手的人选人</text><text class="accent-mono">MATCHED</text></view>
@@ -89,22 +89,22 @@
       <view class="stage-rule"></view>
       <view class="stage-row"><text>照片回传</text><text>自愿</text></view>
     </view>
-    <button class="btn-text" bindtap="goWishes">去心愿墙留言 →</button>
+    <button class="btn-text" bindtap="goWishes">查看我的心愿单 →</button>
   </view>
 
   <view class="catalog">
     <view class="catalog-head">
-      <view class="h2">心愿墙</view>
-      <view class="catalog-lede">乐器不公开陈列，也不按件挑选。留下心愿，由放手的人决定赠予谁。</view>
+      <view class="h2">讨论区</view>
+      <view class="catalog-lede">心愿私密寄给放手的人与平台；这里只聊音乐、保养与交接故事，不公开待赠乐器明细与心愿。</view>
     </view>
-    <view class="home-wish-strip">目前有 {{waiting}} 件乐器等待托付 · {{openWishes}} 条心愿等待被选中</view>
-    <view class="data-head"><text>留言的人</text><text>希望接住</text><text>状态</text></view>
-    <view class="data-row" wx:for="{{wishPreview}}" wx:key="id">
-      <view class="data-name"><text class="data-type">{{item.wantType}}</text><text class="data-title">{{item.nick}}</text></view>
-      <view class="data-wish">{{item.music}}</view>
-      <view class="data-status"><text class="pill {{item.status === 'chosen' ? 'available' : 'pending'}}">{{item.statusText}}</text></view>
+    <view class="home-wish-strip">目前有 {{waiting}} 件乐器等待托付 · 共 {{forumCount}} 个公开话题</view>
+    <view class="data-head"><text>版块</text><text>话题</text><text>回复</text></view>
+    <view class="data-row" wx:for="{{forumPreview}}" wx:key="id" data-id="{{item.id}}" bindtap="openPost">
+      <view class="data-name"><text class="data-type">{{item.board}}</text><text class="data-title">{{item.nick}}</text></view>
+      <view class="data-wish">{{item.title}}</view>
+      <view class="data-status"><text class="pill">{{item.replyCount}} 回复</text></view>
     </view>
-    <view class="catalog-foot"><button class="btn-text" bindtap="goWishes">去心愿墙留言 →</button></view>
+    <view class="catalog-foot"><button class="btn-text" bindtap="goForum">去讨论区看看 →</button></view>
   </view>
 
   <view class="note identity-note">

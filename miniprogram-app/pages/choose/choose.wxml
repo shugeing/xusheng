@@ -1,7 +1,7 @@
 <view class="page-wrap">
   <view class="eyebrow">放手的人 · 最终选择权</view>
   <view class="h2 serif">从心愿中选一位</view>
-  <view class="muted target">为「{{itemName}}」选一位赠予对象。对方被选中后，平台才会把这件琴的来历与瑕疵如实告知。</view>
+  <view class="muted target">为「{{itemName}}」选一位赠予对象。这些来信只有放手的人与平台可见；对方被选中后，平台才会把这件琴的来历与瑕疵如实告知。</view>
 
   <view class="wish-option" wx:for="{{wishes}}" wx:key="id">
     <view class="between head">
@@ -16,7 +16,7 @@
   </view>
 
   <view wx:if="{{wishes.length === 0}}" class="empty">
-    <view>心愿墙暂时还没有等待中的心愿</view>
+    <view>暂时还没有等待中的心愿</view>
     <view class="muted">等有人留下心愿，再回来选人。</view>
   </view>
 </view>

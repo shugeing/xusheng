@@ -7,6 +7,9 @@
     "pages/detail/detail",
     "pages/apply/apply",
     "pages/choose/choose",
+    "pages/forum/forum",
+    "pages/post-new/post-new",
+    "pages/post/post",
     "pages/login/login"
   ],
   "window": {
@@ -23,7 +26,8 @@
     "borderStyle": "black",
     "list": [
       { "pagePath": "pages/index/index", "text": "首页" },
-      { "pagePath": "pages/list/list", "text": "心愿墙" },
+      { "pagePath": "pages/list/list", "text": "心愿单" },
+      { "pagePath": "pages/forum/forum", "text": "讨论区" },
       { "pagePath": "pages/publish/publish", "text": "交出" },
       { "pagePath": "pages/mine/mine", "text": "交接" }
     ]
