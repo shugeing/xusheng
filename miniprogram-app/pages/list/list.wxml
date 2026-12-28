@@ -1,42 +1,34 @@
 <view class="page-wrap">
-  <view class="eyebrow">正在续声</view>
-  <view class="h2 serif">乐器列表</view>
-  <view class="muted list-desc">平台承担寄给接手人的运费；寄往平台的方式由放手的人选择。</view>
+  <view class="eyebrow">接手的人 · 心愿留言</view>
+  <view class="h2 serif">心愿墙</view>
+  <view class="muted list-desc">乐器不公开陈列，也不接受按件挑选。把你想接住什么、正在做什么音乐、会怎么照顾它留在这里；由放手的人读过后决定赠予哪一位。</view>
 
-  <view class="filters card">
-    <picker mode="selector" range="{{typeOptions}}" value="{{typeIndex}}" bindchange="onTypeChange">
-      <view class="picker-box between"><text>乐器类型</text><text class="picker-val">{{typeOptions[typeIndex]}} ▾</text></view>
-    </picker>
-    <picker mode="selector" range="{{cityOptions}}" value="{{cityIndex}}" bindchange="onCityChange">
-      <view class="picker-box between"><text>城市</text><text class="picker-val">{{cityOptions[cityIndex]}} ▾</text></view>
-    </picker>
-    <picker mode="selector" range="{{statusOptions}}" value="{{statusIndex}}" bindchange="onStatusChange">
-      <view class="picker-box between"><text>状态</text><text class="picker-val">{{statusOptions[statusIndex]}} ▾</text></view>
-    </picker>
-    <button class="btn btn-ghost btn-sm reset" bindtap="onReset">重置筛选</button>
-  </view>
+  <view class="wish-strip">目前有 {{waiting}} 件乐器等待托付 · {{openWishes}} 条心愿等待被选中</view>
+  <button class="btn wish-cta" bindtap="openWish">写下我的心愿</button>
 
-  <block wx:if="{{items.length > 0}}">
-    <view class="card" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
-      <view class="art" style="{{item.artStyle}}">
-        <image wx:if="{{item.image}}" class="art-img" src="{{item.image}}" mode="aspectFill"></image>
-        <text wx:else class="art-glyph serif">{{item.glyph}}</text>
-        <text class="tag art-tag">{{item.type}}</text>
-        <text class="pill {{item.status}} art-status">{{item.statusText}}</text>
+  <view class="wish-card" wx:for="{{wishes}}" wx:key="id">
+    <view class="between head">
+      <view class="row">
+        <text class="author">{{item.nick}}</text>
+        <text class="tag mine" wx:if="{{item.isMine}}">我的心愿</text>
       </view>
-      <view class="card-body">
-        <view class="card-title serif">{{item.name}}</view>
-        <view class="muted card-story">{{item.story}}</view>
-        <view class="hairline"></view>
-        <view class="between meta">
-          <text>{{item.city}}</text>
-          <text class="ship">{{item.shipTag}}</text>
-        </view>
+      <view class="row">
+        <text class="want">{{item.wantType}}</text>
+        <text class="pill {{item.status === 'chosen' ? 'available' : 'pending'}}">{{item.statusText}}</text>
       </view>
     </view>
-  </block>
-  <view wx:else class="empty">
-    <view>没有符合条件的乐器</view>
-    <view class="muted">换一个筛选条件试试。</view>
+    <view class="wish-line"><text class="strong">正在做的音乐：</text>{{item.music}}</view>
+    <view class="wish-line"><text class="strong">为什么想要：</text>{{item.why}}</view>
+    <view class="wish-line muted" wx:if="{{item.care}}"><text class="strong">会怎么照顾：</text>{{item.care}}</view>
+    <view class="hairline"></view>
+    <view class="between foot">
+      <text class="muted">{{item.date}}</text>
+      <text class="btn-text" wx:if="{{item.isMine && item.status === 'open'}}" data-id="{{item.id}}" bindtap="withdraw">撤回这条心愿</text>
+    </view>
+  </view>
+
+  <view wx:if="{{wishes.length === 0}}" class="empty">
+    <view>还没有心愿留言</view>
+    <view class="muted">写下你在做什么音乐、为什么想接住一件乐器。</view>
   </view>
 </view>

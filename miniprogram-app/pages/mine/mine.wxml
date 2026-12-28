@@ -27,12 +27,13 @@
         <view class="muted stage">{{item.stageText}}</view>
         <view class="hairline"></view>
         <view class="meta">放手的人：<text class="strong">{{item.owner}}</text></view>
-        <view class="meta" wx:if="{{tab === 'given'}}">接手的人：<text class="strong">{{item.applicant || '待选择'}}</text></view>
+        <view class="meta" wx:if="{{tab === 'given'}}">选中赠予：<text class="strong">{{item.applicant || '待从心愿墙选择'}}</text></view>
         <view class="meta">{{item.trackingLabel}}：<text class="strong">{{item.trackingNo}}</text></view>
-        <view class="muted apply" wx:if="{{tab === 'taken' && item.applyWhy}}">我写的申请：{{item.applyWhy}}</view>
+        <view class="muted apply" wx:if="{{tab === 'taken' && item.applyWhy}}">我留在心愿里的话：{{item.applyWhy}}</view>
+        <view class="muted apply" wx:if="{{tab === 'given' && item.applyWhy}}">你选中的心愿：{{item.applyWhy}}</view>
         <view class="row btns">
-          <button wx:if="{{item.action}}" class="btn btn-ghost btn-sm" data-act="{{item.action}}" data-id="{{item.id}}" bindtap="simulate">{{item.actionLabel}}</button>
-          <button wx:if="{{item.status !== 'handed'}}" class="btn-text" data-id="{{item.id}}" bindtap="openDetail">查看乐器详情</button>
+          <button wx:if="{{item.action}}" class="btn {{item.action === 'choose' ? '' : 'btn-ghost'}} btn-sm" data-act="{{item.action}}" data-id="{{item.id}}" bindtap="simulate">{{item.actionLabel}}</button>
+          <button wx:if="{{item.status !== 'handed'}}" class="btn-text" data-id="{{item.id}}" bindtap="openDetail">查看乐器明细</button>
         </view>
         <view class="photo-box" wx:if="{{tab === 'taken' && item.status === 'handed'}}">
           <image wx:if="{{item.feedbackPhoto}}" class="photo-img" src="{{item.feedbackPhoto}}" mode="aspectFill"></image>
@@ -43,7 +44,7 @@
     </view>
   </block>
   <view wx:else class="empty">
-    <view>{{tab === 'given' ? '还没有交出的乐器' : '还没有申请中的乐器'}}</view>
-    <view class="muted">{{tab === 'given' ? '填好一件乐器的故事，就可以把它交给下一个人。' : '去乐器列表里看看，哪一件的故事打动了你。'}}</view>
+    <view>{{tab === 'given' ? '还没有交出的乐器' : '还没有被选中的交接'}}</view>
+    <view class="muted">{{tab === 'given' ? '填好一件乐器的故事，就可以从心愿墙选一位赠予。' : '去心愿墙写下你的心愿，由放手的人决定赠予谁。'}}</view>
   </view>
 </view>

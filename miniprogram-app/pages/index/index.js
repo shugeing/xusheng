@@ -4,7 +4,9 @@ Page({
   data: {
     nick: '',
     stats: { hand: 0, owners: 0, photos: 0 },
-    preview: []
+    waiting: 0,
+    openWishes: 0,
+    wishPreview: []
   },
   onShow: function () {
     var items = data.loadItems()
@@ -16,23 +18,25 @@ Page({
       if (items[i].status === 'handed') hand++
       if (items[i].feedbackPhoto) photos++
     }
-    var preview = items.slice(0, 6).map(function (it) {
+    var wishes = data.loadWishes().slice(0, 4).map(function (w) {
       return {
-        id: it.id,
-        type: it.type,
-        name: it.name,
-        city: it.city,
-        statusText: data.STATUS_TEXT[it.status] || '可申请',
-        statusClass: it.status === 'pending' ? 'pending' : (it.status === 'handed' ? 'handed' : 'available')
+        id: w.id,
+        nick: w.nick,
+        wantType: w.wantType || '不限',
+        music: w.music,
+        status: w.status,
+        statusText: data.WISH_STATUS_TEXT[w.status] || '等待被选中'
       }
     })
     this.setData({
       nick: data.getNick(),
       stats: { hand: hand, owners: Object.keys(owners).length, photos: photos },
-      preview: preview
+      waiting: data.waitingCount(),
+      openWishes: data.openWishCount(),
+      wishPreview: wishes
     })
   },
-  goList: function () {
+  goWishes: function () {
     wx.switchTab({ url: '/pages/list/list' })
   },
   goPublish: function () {
@@ -40,8 +44,5 @@ Page({
   },
   goMine: function () {
     wx.switchTab({ url: '/pages/mine/mine' })
-  },
-  openDetail: function (e) {
-    wx.navigateTo({ url: '/pages/detail/detail?id=' + e.currentTarget.dataset.id })
   }
 })

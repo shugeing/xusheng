@@ -237,6 +237,16 @@
 .data-city { width: 90rpx; font-size: 22rpx; color: #444444; text-align: center; }
 .data-status { width: 140rpx; display: flex; align-items: center; justify-content: flex-end; gap: 8rpx; }
 .data-go { font-size: 22rpx; color: #2F5BD0; }
+.home-wish-strip {
+  padding: 16rpx 20rpx;
+  margin-bottom: 20rpx;
+  border-radius: 10rpx;
+  background: #EDF2FD;
+  color: #1F44A8;
+  font-size: 19rpx;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.data-wish { flex: 1; min-width: 0; font-size: 21rpx; color: #6B6B6B; line-height: 1.6; text-align: center; }
 .catalog-foot { margin-top: 20rpx; }
 .identity-note { margin-top: 32rpx; }
 .strong { color: #171717; font-weight: 700; }

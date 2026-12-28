@@ -1,0 +1,22 @@
+<view class="page-wrap">
+  <view class="eyebrow">放手的人 · 最终选择权</view>
+  <view class="h2 serif">从心愿中选一位</view>
+  <view class="muted target">为「{{itemName}}」选一位赠予对象。对方被选中后，平台才会把这件琴的来历与瑕疵如实告知。</view>
+
+  <view class="wish-option" wx:for="{{wishes}}" wx:key="id">
+    <view class="between head">
+      <text class="author">{{item.nick}}</text>
+      <text class="want">{{item.wantType}}</text>
+    </view>
+    <view class="wish-line"><text class="strong">正在做的音乐：</text>{{item.music}}</view>
+    <view class="wish-line"><text class="strong">为什么想要：</text>{{item.why}}</view>
+    <view class="wish-line muted" wx:if="{{item.care}}"><text class="strong">会怎么照顾：</text>{{item.care}}</view>
+    <view class="muted contact">联系方式：{{item.contact}}</view>
+    <button class="btn btn-sm give" data-id="{{item.id}}" bindtap="give">赠予 TA</button>
+  </view>
+
+  <view wx:if="{{wishes.length === 0}}" class="empty">
+    <view>心愿墙暂时还没有等待中的心愿</view>
+    <view class="muted">等有人留下心愿，再回来选人。</view>
+  </view>
+</view>

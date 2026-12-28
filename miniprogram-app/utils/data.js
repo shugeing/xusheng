@@ -1,4 +1,5 @@
 var KEY_ITEMS = 'xusheng_instruments_v1'
+var KEY_WISHES = 'xusheng_wishes_v1'
 var KEY_NICK = 'xusheng_nickname_v1'
 
 var TYPES = ['吉他', '尤克里里', '小提琴', '长笛', '口琴', '键盘']
@@ -8,7 +9,8 @@ var SHIPPING_DESC = {
   '到付': '寄到平台运费到付；平台承担寄给你的运费',
   '仅面交': '仅支持与放手的人当面交接，不走快递'
 }
-var STATUS_TEXT = { available: '可申请', pending: '申请中', handed: '已交接' }
+var STATUS_TEXT = { available: '等待赠予', pending: '已选定', handed: '已交接' }
+var WISH_STATUS_TEXT = { open: '等待被选中', chosen: '已被选中' }
 var PALETTES = [
   ['#EDF2FD', '#DBE5FA'],
   ['#F2F2F2', '#E6E6E6'],
@@ -50,7 +52,7 @@ function seed () {
       flaws: '琴身侧面有一道浅划痕，面板右下角有一点磕碰；品丝略有磨损，不影响按弦。原弦已旧，平台会换一套新弦。',
       inspection: '已清洁、换弦、调音，可正常演奏。',
       shipping: '包邮到平台', image: '', status: 'available',
-      owner: '许临', applicant: '', applyWhy: '', applyMusic: '', contact: '',
+      owner: '树歌', applicant: '', applyWhy: '', applyMusic: '', contact: '',
       inboundTracking: '', outboundTracking: '', feedbackPhoto: '', createdAt: now - 900000
     },
     {
@@ -109,7 +111,7 @@ function seed () {
       fullStory: '它比我更耐心。考完级之后我转向了电吉他，它一直被好好放在琴盒里。写这张卡片的时候又打开琴盒闻了一下木头味，还是决定让它继续走。',
       flaws: '琴颈背面有轻微摩擦痕，面板无裂纹；已换新弦。',
       inspection: '已清洁、换弦、调音，可正常演奏。',
-      shipping: '包邮到平台', image: '', status: 'pending', stage: '等待放手的人确认',
+      shipping: '包邮到平台', image: '', status: 'pending', stage: '已选定心愿 · 待平台寄出',
       owner: '温叙', applicant: '树歌',
       applyWhy: '我一直在练古典指法，手里这把琴弦距偏高，很想认真接住一把适合练基础练习曲的琴，也会好好保养它。',
       applyMusic: '目前跟老师学古典吉他，每天练一小时卡尔卡西，周末和两位朋友做小型室内合奏。',
@@ -183,11 +185,91 @@ function saveItem (item) {
   return items
 }
 
+function seedWishes () {
+  var now = Date.now()
+  return [
+    {
+      id: 'wish_1', nick: '树歌', wantType: '吉他',
+      music: '目前跟老师学古典吉他，每天练一小时卡尔卡西，周末和两位朋友做小型室内合奏。',
+      why: '一直在练古典指法，手里这把琴弦距偏高，很想认真接住一把适合练基础练习曲的琴，也会好好保养它。',
+      care: '放在干燥的琴盒里，每月换弦并检查湿度，不会让它长期闲置。',
+      contact: 'qing@example.com', status: 'chosen', chosenFor: 'seed_7', createdAt: now - 300000
+    },
+    {
+      id: 'wish_2', nick: '沈舟', wantType: '不限，交给放手的人判断',
+      music: '在社区合唱团弹伴奏，也在给两首原创民谣编和声，缺一件能随身带的小乐器。',
+      why: '搬了三次家，以前那件琴在搬家时弄坏了。现在住处小，想有一件能陪我写歌、也能带去排练的乐器。',
+      care: '每周至少弹两次，用完擦干净装好，定期换弦或调试。',
+      contact: 'shenzhou@example.com', status: 'open', chosenFor: '', createdAt: now - 240000
+    },
+    {
+      id: 'wish_3', nick: '小满', wantType: '尤克里里',
+      music: '下班后自己弹唱，最近在学几首轻快的曲子，周末带去朋友的露天小聚。',
+      why: '一直想从零开始学一件容易上手的小乐器，不需要多贵，只要它状态好、能稳定发声就够了。',
+      care: '会买琴包和加湿袋，认真学基础指法，不让它落灰。',
+      contact: 'xiaoman@example.com', status: 'open', chosenFor: '', createdAt: now - 180000
+    },
+    {
+      id: 'wish_4', nick: '程野', wantType: '口琴',
+      music: '写民谣，也喜欢在长途火车上吹点简单的布鲁斯段落。',
+      why: '通勤路上想有一件真正能随身带着练的东西，口袋里放得住，停下来就能吹一会儿。',
+      care: '用完擦干吹孔，单独收纳，不会和钥匙硬币混放。',
+      contact: 'chengye@example.com', status: 'open', chosenFor: '', createdAt: now - 120000
+    }
+  ]
+}
+
+function loadWishes () {
+  try {
+    var raw = wx.getStorageSync(KEY_WISHES)
+    if (raw && raw.length) return raw
+  } catch (e) {}
+  var s = seedWishes()
+  saveWishes(s)
+  return s
+}
+
+function saveWishes (wishes) {
+  try { wx.setStorageSync(KEY_WISHES, wishes) } catch (e) {}
+}
+
+function saveWish (wish) {
+  var wishes = loadWishes()
+  for (var i = 0; i < wishes.length; i++) {
+    if (wishes[i].id === wish.id) { wishes[i] = wish; break }
+  }
+  saveWishes(wishes)
+  return wishes
+}
+
+function findWish (id) {
+  var wishes = loadWishes()
+  for (var i = 0; i < wishes.length; i++) {
+    if (wishes[i].id === id) return wishes[i]
+  }
+  return null
+}
+
+function deleteWish (id) {
+  var wishes = loadWishes().filter(function (w) { return w.id !== id })
+  saveWishes(wishes)
+  return wishes
+}
+
+function waitingCount () {
+  return loadItems().filter(function (i) { return i.status === 'available' }).length
+}
+
+function openWishCount () {
+  return loadWishes().filter(function (w) { return w.status === 'open' }).length
+}
+
 module.exports = {
   TYPES: TYPES,
   SHIPPING_OPTIONS: SHIPPING_OPTIONS,
   SHIPPING_DESC: SHIPPING_DESC,
   STATUS_TEXT: STATUS_TEXT,
+  WISH_STATUS_TEXT: WISH_STATUS_TEXT,
   uid: uid,
   tracking: tracking,
   artStyle: artStyle,
@@ -197,6 +279,14 @@ module.exports = {
   saveItems: saveItems,
   saveItem: saveItem,
   findItem: findItem,
+  seedWishes: seedWishes,
+  loadWishes: loadWishes,
+  saveWishes: saveWishes,
+  saveWish: saveWish,
+  findWish: findWish,
+  deleteWish: deleteWish,
+  waitingCount: waitingCount,
+  openWishCount: openWishCount,
   getNick: getNick,
   setNick: setNick
 }

@@ -1,21 +1,31 @@
 <view class="page-wrap">
-  <view class="eyebrow">接手的人</view>
-  <view class="h2 serif">我想接手它</view>
-  <view class="muted target">你想接手：<text class="strong">{{item.name}}</text> · {{item.type}} · {{item.city}}</view>
+  <view class="eyebrow">留心愿的人</view>
+  <view class="h2 serif">写下我的心愿</view>
+  <view class="muted target">以「{{nick}}」的身份留言。乐器不在墙上陈列，放手的人会从这些心愿里选一位赠予。</view>
 
   <view class="field">
-    <text class="field-label">为什么想要它</text>
-    <textarea class="textarea" placeholder="它会用在哪里？对你意味着什么？" value="{{why}}" data-field="why" bindinput="onInput"></textarea>
+    <text class="field-label">希望接住什么样的乐器</text>
+    <picker mode="selector" range="{{wantOptions}}" value="{{wantIndex}}" bindchange="onWantChange">
+      <view class="picker-box between"><text>{{wantOptions[wantIndex]}}</text><text class="muted">▾</text></view>
+    </picker>
   </view>
   <view class="field">
     <text class="field-label">你在做什么音乐</text>
     <textarea class="textarea" placeholder="在练什么、写什么、和谁一起玩？" value="{{music}}" data-field="music" bindinput="onInput"></textarea>
   </view>
   <view class="field">
-    <text class="field-label">联系方式<text class="field-hint">供放手的人与你直接沟通</text></text>
+    <text class="field-label">为什么想要一件乐器</text>
+    <textarea class="textarea" placeholder="它会用在哪里？对你意味着什么？" value="{{why}}" data-field="why" bindinput="onInput"></textarea>
+  </view>
+  <view class="field">
+    <text class="field-label">会怎么照顾它<text class="field-hint">可选</text></text>
+    <textarea class="textarea" placeholder="保养、存放、使用习惯……让放手的人放心。" value="{{care}}" data-field="care" bindinput="onInput"></textarea>
+  </view>
+  <view class="field">
+    <text class="field-label">联系方式<text class="field-hint">被选中后供平台与你联系</text></text>
     <input class="input" placeholder="邮箱、微信号或其他方便的方式" value="{{contact}}" data-field="contact" bindinput="onInput"></input>
   </view>
 
-  <button class="btn submit" bindtap="submit">寄出申请</button>
-  <view class="muted footnote">以「{{nick}}」的身份寄出 · 放手的人保留最终选择权</view>
+  <button class="btn submit" bindtap="submit">把心愿留下来</button>
+  <view class="muted footnote">心愿只保存在本机，由放手的人读过后决定赠予谁</view>
 </view>

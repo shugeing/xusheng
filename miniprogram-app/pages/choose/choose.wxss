@@ -1,0 +1,26 @@
+.target {
+  background: #EDF2FD;
+  border-radius: 10rpx;
+  padding: 18rpx 22rpx;
+  margin: 24rpx 0 32rpx;
+}
+.wish-option {
+  border: 1rpx solid #E6E6E6;
+  border-radius: 12rpx;
+  background: #FAFAFA;
+  padding: 24rpx 26rpx;
+  margin-bottom: 20rpx;
+}
+.wish-option .head { margin-bottom: 14rpx; }
+.author { font-size: 30rpx; font-weight: 700; color: #171717; }
+.want {
+  font-size: 19rpx;
+  color: #2F5BD0;
+  background: #EDF2FD;
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+}
+.wish-line { font-size: 24rpx; color: #444444; line-height: 1.85; margin-bottom: 8rpx; }
+.wish-line .strong { color: #171717; font-weight: 600; }
+.contact { font-size: 20rpx; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin: 8rpx 0 16rpx; }
+.give { width: 100%; }

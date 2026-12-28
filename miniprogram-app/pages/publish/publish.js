@@ -69,7 +69,7 @@ Page({
     })
     data.saveItems(items)
     this.setData({ name: '', typeIndex: 0, city: '', story: '', flaws: '', image: '', shipping: '包邮到平台' })
-    wx.showToast({ title: '已发布', icon: 'success' })
-    wx.switchTab({ url: '/pages/list/list' })
+    wx.showToast({ title: '已交给平台，明细不公开', icon: 'success' })
+    wx.switchTab({ url: '/pages/mine/mine' })
   }
 })

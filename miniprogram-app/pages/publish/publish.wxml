@@ -1,11 +1,11 @@
 <view class="page-wrap">
   <view class="eyebrow">放手的人</view>
   <view class="h2 serif">交出一件乐器</view>
-  <view class="muted desc">写清楚它现在的状态，也写一段它陪你做过什么。如实描述，比把它说得完美更重要。</view>
+  <view class="muted desc">写清楚它现在的状态，也写一段它陪你做过什么。乐器明细不会公开展示；被你选中的那位接手人，会看到这些如实记录。</view>
 
   <view class="field">
     <text class="field-label">乐器名称</text>
-    <input class="input" placeholder="如：雅马哈 F310 民谣吉他" value="{{name}}" data-field="name" bindinput="onInput"></input>
+    <input class="input" placeholder="如：一把民谣吉他" value="{{name}}" data-field="name" bindinput="onInput"></input>
   </view>
   <view class="field">
     <text class="field-label">乐器类型</text>
@@ -18,7 +18,7 @@
     <input class="input" placeholder="如：杭州" value="{{city}}" data-field="city" bindinput="onInput"></input>
   </view>
   <view class="field">
-    <text class="field-label">它陪我做过什么<text class="field-hint">会原样展示给接手的人</text></text>
+    <text class="field-label">它陪我做过什么<text class="field-hint">只展示给被选中的人</text></text>
     <textarea class="textarea" placeholder="一段真实的回忆、一次排练、一个夜晚……不必写得漂亮。" value="{{story}}" data-field="story" bindinput="onInput"></textarea>
   </view>
   <view class="field">
@@ -49,6 +49,6 @@
     <view><text class="strong">发布之前</text></view>
     <view>早期只接收可邮寄的小乐器：吉他、尤克里里、小提琴、长笛、口琴、键盘等。暂不接收钢琴、架子鼓等大件。</view>
     <view>平台当前只承诺清洁、换弦、调音，并附上检验结论。</view>
-    <view>乐器不标价、不交易；寄给接手人的运费由平台承担。</view>
+    <view>乐器明细不公开；放手的人从心愿墙读过来信，最终决定赠予哪一位。</view>
   </view>
 </view>

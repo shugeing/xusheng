@@ -27,28 +27,26 @@ Page({
       if (isGiven ? (it.owner !== nick) : (it.applicant !== nick)) continue
       var stageText = it.status === 'handed'
         ? '已签收 · 交接完成'
-        : (it.status === 'pending' ? (it.stage || '等待放手的人确认') : '等待有人接手')
+        : (it.status === 'pending' ? (it.stage || '已选定心愿 · 待平台寄出') : '等待从心愿墙选一位')
       var trackingLabel = isGiven ? '寄往平台单号' : '平台寄出单号'
       var trackingNo = isGiven ? it.inboundTracking : it.outboundTracking
       var action = ''
       var actionLabel = ''
-      if (isGiven && it.status === 'available' && it.shipping !== '仅面交' && !it.inboundTracking) {
-        action = 'inbound'
-        actionLabel = '模拟：已寄往平台'
-      } else if (!isGiven && it.status === 'pending') {
-        if (it.stage === '等待放手的人确认') {
-          action = 'confirm'
-          actionLabel = '模拟：放手的人确认'
-        } else if (it.stage === '平台已寄出') {
-          action = 'deliver'
-          actionLabel = '模拟：已签收'
-        }
+      if (isGiven && it.status === 'available') {
+        action = 'choose'
+        actionLabel = '从心愿中选一位'
+      } else if (!isGiven && it.status === 'pending' && it.stage === '平台已寄出') {
+        action = 'deliver'
+        actionLabel = '模拟：已签收'
+      } else if (isGiven && it.status === 'pending' && it.stage === '平台已寄出') {
+        action = 'deliver'
+        actionLabel = '模拟：已签收'
       }
       list.push({
         id: it.id,
         name: it.name,
         status: it.status,
-        statusText: data.STATUS_TEXT[it.status] || '可申请',
+        statusText: data.STATUS_TEXT[it.status] || '等待赠予',
         stageText: stageText,
         owner: it.owner,
         applicant: it.applicant,
@@ -69,15 +67,11 @@ Page({
     var it = data.findItem(e.currentTarget.dataset.id)
     var act = e.currentTarget.dataset.act
     if (!it) return
-    if (act === 'inbound') {
-      it.inboundTracking = data.tracking()
-      wx.showToast({ title: '已记录寄往平台单号', icon: 'none' })
-    } else if (act === 'confirm') {
-      it.stage = '平台已寄出'
-      if (!it.inboundTracking) it.inboundTracking = data.tracking()
-      if (it.shipping !== '仅面交') it.outboundTracking = data.tracking()
-      wx.showToast({ title: '放手的人已确认，平台已寄出', icon: 'none' })
-    } else if (act === 'deliver') {
+    if (act === 'choose') {
+      wx.navigateTo({ url: '/pages/choose/choose?itemId=' + it.id })
+      return
+    }
+    if (act === 'deliver') {
       it.status = 'handed'
       it.stage = '已签收'
       if (!it.outboundTracking) it.outboundTracking = data.tracking()

@@ -2,19 +2,19 @@ var data = require('../../utils/data.js')
 
 Page({
   data: {
-    id: '',
-    item: null,
+    wantOptions: ['不限，交给放手的人判断'].concat(data.TYPES),
+    wantIndex: 0,
     nick: '',
-    why: '',
     music: '',
+    why: '',
+    care: '',
     contact: ''
   },
-  onLoad: function (options) {
-    this.setData({
-      id: options.id || '',
-      item: data.findItem(options.id),
-      nick: data.getNick()
-    })
+  onLoad: function () {
+    this.setData({ nick: data.getNick() })
+  },
+  onWantChange: function (e) {
+    this.setData({ wantIndex: Number(e.detail.value) })
   },
   onInput: function (e) {
     var patch = {}
@@ -22,26 +22,29 @@ Page({
     this.setData(patch)
   },
   submit: function () {
-    var why = (this.data.why || '').trim()
     var music = (this.data.music || '').trim()
+    var why = (this.data.why || '').trim()
     var contact = (this.data.contact || '').trim()
-    if (!why || !music || !contact) {
-      wx.showToast({ title: '请填写完整三项内容', icon: 'none' })
+    if (!music || !why || !contact) {
+      wx.showToast({ title: '请填写音乐、理由与联系方式', icon: 'none' })
       return
     }
-    var it = data.findItem(this.data.id)
-    if (!it || it.status !== 'available') {
-      wx.showToast({ title: '这件乐器已不可申请', icon: 'none' })
-      return
+    var wish = {
+      id: 'wish_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+      nick: this.data.nick,
+      wantType: this.data.wantOptions[this.data.wantIndex],
+      music: music,
+      why: why,
+      care: (this.data.care || '').trim(),
+      contact: contact,
+      status: 'open',
+      chosenFor: '',
+      createdAt: Date.now()
     }
-    it.status = 'pending'
-    it.stage = '等待放手的人确认'
-    it.applicant = this.data.nick
-    it.applyWhy = why
-    it.applyMusic = music
-    it.contact = contact
-    data.saveItem(it)
-    wx.showToast({ title: '申请已寄出', icon: 'success' })
-    wx.switchTab({ url: '/pages/mine/mine' })
+    var wishes = data.loadWishes()
+    wishes.push(wish)
+    data.saveWishes(wishes)
+    wx.showToast({ title: '心愿已留在墙上', icon: 'success' })
+    wx.navigateBack()
   }
 })

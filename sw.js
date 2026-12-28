@@ -1,5 +1,5 @@
 // 续声纪 Play On · 离线缓存（仅缓存同源静态资源，不缓存任何用户数据）
-var CACHE = 'xusheng-pwa-v2';
+var CACHE = 'xusheng-pwa-v3';
 var ASSETS = [
   './',
   './index.html',
